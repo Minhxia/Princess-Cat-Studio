@@ -1,23 +1,9 @@
 fileFormatVersion: 2
-<<<<<<<< Updated upstream:Assets/Models/SALAS/tienda.fbx.meta
-guid: 7defc743d3df17a45b916aae1f9de937
-========
-guid: 43f15ca4dc7a66940a23182de16d518a
->>>>>>>> Stashed changes:Assets/Models/SALAS/puerta_secreta.fbx.meta
+guid: d9f6f98001b107c41a78a21edefe371c
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: seccion_General
-    second: {fileID: 2100000, guid: 1283908a74db609489049457c713c23a, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: suelo_madeera
-    second: {fileID: 2100000, guid: f09b046ea6319134d910e03b400c732e, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
