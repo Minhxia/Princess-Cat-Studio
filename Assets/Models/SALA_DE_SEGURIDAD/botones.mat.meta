@@ -1,4 +1,5 @@
 fileFormatVersion: 2
+<<<<<<< Updated upstream:Assets/Scenes/Main2/Not_so_dark_copia.unity.meta
 <<<<<<<< HEAD:Assets/Models/COMUNES/puertas_salida_controller.controller.meta
 guid: 69c7fa56e612e934b821397fe2f6b627
 NativeFormatImporter:
@@ -8,6 +9,12 @@ DefaultImporter:
 >>>>>>>> main:Assets/Scenes/Main2/Not_so_dark_copia.unity.meta
   externalObjects: {}
   mainObjectFileID: 9100000
+=======
+guid: f3c4f81ba6032aa448822c5c591f68f8
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+>>>>>>> Stashed changes:Assets/Models/SALA_DE_SEGURIDAD/botones.mat.meta
   userData: 
   assetBundleName: 
   assetBundleVariant: 

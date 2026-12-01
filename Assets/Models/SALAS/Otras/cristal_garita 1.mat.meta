@@ -1,6 +1,11 @@
 fileFormatVersion: 2
-guid: 6c9012f7f60d43441aa163e6e7637426
+<<<<<<<< Updated upstream:Assets/Models/SALAS/Otras/cristal_garita 1.mat.meta
+guid: bae2005aee4a16349bf9c81c91bfc6a3
 NativeFormatImporter:
+========
+guid: 9f148d2f50f2f794188cf97add4382e3
+DefaultImporter:
+>>>>>>>> Stashed changes:Assets/Scenes/Main2/Not_so_dark.unity.meta
   externalObjects: {}
   mainObjectFileID: 2100000
   userData: 
