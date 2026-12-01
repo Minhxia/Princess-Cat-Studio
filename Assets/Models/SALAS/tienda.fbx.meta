@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< Updated upstream:Assets/Models/SALAS/tienda.fbx.meta
 guid: fd7618eace02fb74ebffb7dce8532664
+========
+guid: 43f15ca4dc7a66940a23182de16d518a
+>>>>>>>> Stashed changes:Assets/Models/SALAS/puerta_secreta.fbx.meta
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
