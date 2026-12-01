@@ -68,6 +68,8 @@ public class AudioManager : MonoBehaviour
 	// Los enemigos notificarán al script cuando se cambie de estado de comportamiento
 	public void enemyNewState(EntityId enemyId, nivelAlertaEnemigos newState)
 	{
+		Debug.Log("Se ha recibido un NUEVO estado");
+
 		// Cambia el valor de estado del enemigo
 		estadosDeEnemigos[enemyId] = newState;
 		recalcularEstadoGlobal();
@@ -153,7 +155,7 @@ public class AudioManager : MonoBehaviour
 				_ => audioNormal
 			};
 		}
-
+		Debug.Log("Se ha cambiado el AUDIO");
 		if (targetAudio != null && audioActual.clip != targetAudio)
 		{
 			audioActual.Stop();
