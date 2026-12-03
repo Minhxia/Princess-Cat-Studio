@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: fd7618eace02fb74ebffb7dce8532664
+guid: 7defc743d3df17a45b916aae1f9de937
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -18,12 +18,12 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: seccion_General
-    second: {fileID: 2100000, guid: 1283908a74db609489049457c713c23a, type: 2}
+    second: {fileID: 2100000, guid: 94a50757e252b9b44a0031fb2f92e855, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: suelo_madeera
-    second: {fileID: 2100000, guid: f09b046ea6319134d910e03b400c732e, type: 2}
+    second: {fileID: 2100000, guid: 57292021d8c75c3419772f532e67c2a4, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

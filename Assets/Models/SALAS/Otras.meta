@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Scripts/Exits.meta
+guid: 7c344b04ea9ab5841ac037161b565638
+========
 guid: e96618e5341a12a4181e95bdd9a16293
+>>>>>>>> main:Assets/Models/SALAS/Otras.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
