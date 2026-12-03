@@ -18,7 +18,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: seccion_Arte
-    second: {fileID: 2100000, guid: e8a74ad232175c24491f437d7d73f5f8, type: 2}
+    second: {fileID: -7401135690801736781, guid: 07e45f6e26143ef45bd22f2a897c5b9b, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
