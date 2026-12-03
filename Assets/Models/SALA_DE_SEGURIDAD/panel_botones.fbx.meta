@@ -3,20 +3,17 @@ guid: f89a4412329615948b0e6823fa90c7e2
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-<<<<<<< Updated upstream
-  externalObjects: {}
-=======
   externalObjects:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: botones
-    second: {fileID: 2100000, guid: f3c4f81ba6032aa448822c5c591f68f8, type: 2}
+    second: {fileID: 2100000, guid: 69c7fa56e612e934b821397fe2f6b627, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: panel_seguridad
-    second: {fileID: 2100000, guid: 39035f1cd47cbe34d9928b47689efc46, type: 2}
+    second: {fileID: 2100000, guid: d80de6a2f2070e949a5df2ab4a1a9367, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -26,8 +23,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: youch_panel
-    second: {fileID: 2100000, guid: 3887d76c2deb8794e81723213b75be23, type: 2}
->>>>>>> Stashed changes
+    second: {fileID: 2100000, guid: 7e96b325aaddf374f90f5f0fa6b94c5d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

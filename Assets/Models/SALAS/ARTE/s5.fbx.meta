@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: seccion_Arte
-    second: {fileID: 2100000, guid: 09ba302d2ea90a141ab1b8daf2964ea2, type: 2}
+    second: {fileID: 2100000, guid: 61a18eb2b4b120b468c60b6ddccafc38, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
