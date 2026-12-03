@@ -13,7 +13,7 @@ public class SecurityDoor : MonoBehaviour
     [SerializeField] private NavMeshObstacle _closedObstacle;  // obstáculo que impide cruzar la puerta
     [SerializeField] private BoxCollider _passageVolume;    // collider para la zona de paso
     [SerializeField] private LayerMask _characterLayers;    // capa de los personajes
-    
+
     //private Quaternion _closedRotation;    // posición cerrada de la puerta
     private Vector3 _closedPosition;
     private float _progress;    // apertura actual
@@ -27,7 +27,7 @@ public class SecurityDoor : MonoBehaviour
     #region Unity
     private void Awake()
     {
-        if (_doorLeaf == null || _passageVolume == null || _closedObstacle == null)
+        if (_doorLeaf == null)
         {
             Debug.LogError("[SecurityDoor] Asigna los valores correspondientes en el Inspector.", this);
             enabled = false;
@@ -38,8 +38,11 @@ public class SecurityDoor : MonoBehaviour
         //_closedRotation = _doorLeaf.localRotation;
         _closedPosition = _doorLeaf.localPosition;
         // se activa la puerta como un obstáculo en el NavMesh
-        _closedObstacle.carving = true;
-        _closedObstacle.enabled = true;
+        if (_closedObstacle != null)
+        {
+            _closedObstacle.carving = true;
+            _closedObstacle.enabled = true;
+        }
     }
 
     // Actualiza la apertura de la puerta
@@ -49,7 +52,7 @@ public class SecurityDoor : MonoBehaviour
         bool keepOpen = _heldByGuard || Time.time < _openUntil;
         // en caso de que la puerta se estuviera abriendo o cerrando y justo esté pasando
         // algún personaje, se mantendrá abierta o volverá a abrirse
-        if (_progress > 0f && PassageOccupied())
+        if (_progress > 0f && _passageVolume != null && PassageOccupied())
             keepOpen = true;
 
         // se establece la apertura de la puerta
@@ -64,7 +67,8 @@ public class SecurityDoor : MonoBehaviour
         // se desliza la puerta
         _doorLeaf.localPosition = _closedPosition + _openOffset * _progress;
         // y se actuliza el obstáculo de la puerta, cuando esté completamente abierta se desactiva
-        _closedObstacle.enabled = !IsFullyOpen;
+        if (_closedObstacle != null)
+            _closedObstacle.enabled = !IsFullyOpen;
     }
     #endregion
 
@@ -97,6 +101,7 @@ public class SecurityDoor : MonoBehaviour
         Open();
     }
 
+    // Indica si algún personaje está pasando por la puerta (el guardia)
     private bool PassageOccupied()
     {
         Transform volume = _passageVolume.transform;

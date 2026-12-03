@@ -33,24 +33,11 @@ public class EmergencyExitDoor : MonoBehaviour
         body.useGravity = false;
     }
 
-    // Apertura de la puerta
-    private void OnTriggerEnter(Collider other)
-    {
-        TryOpenForPlayer(other);
-    }
-
-    // Apertura de la puerta
+    // Apertura de la puerta, mientras el jugador se encuentre enfrente de la puerta
     private void OnTriggerStay(Collider other)
     {
         // en caso de que el jugador ya esté delante cuando desbloquee la salida
         TryOpenForPlayer(other);
-    }
-
-    // Cierre de la puerta
-    private void OnTriggerExit(Collider other)
-    {
-        if (other == _playerCollider)
-            SetOpen(false);
     }
     #endregion
 
