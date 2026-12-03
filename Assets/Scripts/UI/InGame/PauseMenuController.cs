@@ -13,6 +13,7 @@ public class PauseMenuManager : MonoBehaviour
     [Header("Canvas panels")]
     [SerializeField] private GameObject _pausePanel;
     [SerializeField] private GameObject _settingsPanel;
+    [SerializeField] private CodePanel _codePanel;
 
     [Header("Player camera")]
     [SerializeField] private FirstPersonCameraController _cameraController;
@@ -31,7 +32,7 @@ public class PauseMenuManager : MonoBehaviour
 
     public bool IsPaused { get; private set; } // para indicar si la pausa está activa
 
-    #region Unity Methods
+    #region Unity
     private void Awake()
     {
         if (_pausePanel == null || _settingsPanel == null || _cameraController == null)
@@ -53,6 +54,10 @@ public class PauseMenuManager : MonoBehaviour
         // comprueba si se acaba de liberar ahora
         bool cursorJustReleased = _cursorWasLocked && !cursorLocked;
         _cursorWasLocked = cursorLocked;
+
+        // cuando el jugador usar el panel del código, se libera el cursor
+        // pero mientras esté abierto, no se abre el menú de pausa
+        if (_codePanel != null && _codePanel.IsOpen)    return;
 
         Keyboard keyboard = Keyboard.current;
         // se comprueba ESC, que abre el menú de pausa
@@ -93,7 +98,7 @@ public class PauseMenuManager : MonoBehaviour
     }
     #endregion
 
-    #region Public Methods
+    #region Public
     // Pausa la partida
     public void Pause()
     {
@@ -102,7 +107,7 @@ public class PauseMenuManager : MonoBehaviour
         // se guarda el estado previo
         _previousTimeScale = Time.timeScale;
         _previousAudioPause = AudioListener.pause;
-        
+
         // se pausa como tal el juego, se desactivan los controles
         IsPaused = true;
         _cameraController.SetPaused(true);
@@ -148,7 +153,7 @@ public class PauseMenuManager : MonoBehaviour
     {
         if (!IsPaused) return;
 
-        _settingsPanel.SetActive(false);        
+        _settingsPanel.SetActive(false);
         _pausePanel.SetActive(true);
     }
 
@@ -175,7 +180,7 @@ public class PauseMenuManager : MonoBehaviour
     }
     #endregion
 
-    #region Private Methods
+    #region Private
     // Desactiva los componentes con inputs al abrir el menú de pausa
     private void DisableGameplayInput()
     {

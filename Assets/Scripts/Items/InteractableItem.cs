@@ -20,20 +20,36 @@ public class InteractableItem : MonoBehaviour
 
     public string InteractionPrompt => string.IsNullOrWhiteSpace(_interactionPrompt)
         ? "[F] Interact" : _interactionPrompt;
-        
+
     // Solicita la acción configurada (la del puzzle)
     public bool TryInteract()
     {
         if (!CanInteract)
             return false;
-        
+
         _onInteract?.Invoke();
         return true;
     }
 
-    // Setter, para llamarlo desde otros scripts (el del puzzle por ejemplo)
-    public void SetInteractionEnabled(bool interactionEnabled)
+    #region Setters
+    // Permite activar o desactivar la interacción del gameobject
+    public void SetInteractionEnabled(bool interaction)
     {
-        _interactionEnabled = interactionEnabled;
+        _interactionEnabled = interaction;
+        //enabled = interaction;
     }
+
+    // Permite activar o desactivar el contorno del gameobject
+    public void SetHighlightedEnabled(bool highlighted)
+    {
+        _interactionOutline.SetHighlighted(highlighted);
+        //_interactionOutline.enabled = highlighted;
+    }
+
+    // Permite cambiar el mensaje de interacción que muestra el gameobject
+    public void SetInteractionPrompt(string interactionPrompt)
+    {
+        _interactionPrompt = interactionPrompt;
+    }
+    #endregion
 }
