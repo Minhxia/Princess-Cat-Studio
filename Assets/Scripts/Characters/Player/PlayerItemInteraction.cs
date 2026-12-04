@@ -81,7 +81,6 @@ public class PlayerItemInteraction : MonoBehaviour
     private void OnDisable()
     {
         ClearFeedback();
-        if (_cluePanel != null) _cluePanel.Close();
     }
     #endregion
 
@@ -180,13 +179,9 @@ public class PlayerItemInteraction : MonoBehaviour
             return;
         }
 
-        // si se está leyendo una pista, F cierra el panel
+        // si se está leyendo una pista, F no abre otro panel
         if (_cluePanel != null && _cluePanel.IsOpen)
-        {
-            _cluePanel.Close();
-            ClearFeedback();
             return;
-        }
 
         if (_hands == null)
         {
