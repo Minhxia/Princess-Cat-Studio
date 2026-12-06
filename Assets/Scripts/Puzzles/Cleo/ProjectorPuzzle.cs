@@ -27,6 +27,7 @@ public class ProjectorPuzzle : MonoBehaviour
     [SerializeField] private ProjectionCloth _cloth;        // lona
     [SerializeField] private GameObject _projectedImage;    // imagen que se proyecta
     [SerializeField] private Light _projectorLight;         // foco de luz del proyector
+    [SerializeField] private GameObject _lightBeam;         // haz de luz
 
     [Header("Feedback")]
     [SerializeField] private GameObject _glow;  // brillo/destello del trípode
@@ -68,10 +69,12 @@ public class ProjectorPuzzle : MonoBehaviour
         }
 
         // se apaga la luz del proyector hasta que se inserte la diapositiva
-        if (_projectorLight != null)
+        if (_projectorLight != null && _lightBeam != null) {
             _projectorLight.enabled = false;
+            _lightBeam.SetActive(false);
+        }
         else
-            Debug.LogWarning("[ProjectorPuzzle] Asigna el foco del proyector.", this);
+            Debug.LogWarning("[ProjectorPuzzle] Asigna el foco y el haz del proyector.", this);
     }
 
     private void OnEnable()
@@ -222,7 +225,7 @@ public class ProjectorPuzzle : MonoBehaviour
     }
     #endregion
 
-    #region Image
+    #region Auxiliar
     // Actualiza la imagen proyectada cuando el jugador cambia la lona
     private void UpdateProjection(bool isFullyCovered)
     {
@@ -239,6 +242,8 @@ public class ProjectorPuzzle : MonoBehaviour
         // se enciende la luz
         if (_projectorLight != null)
             _projectorLight.enabled = on;
+        if (_lightBeam != null)
+            _lightBeam.SetActive(on);
 
         // se actualiza el mensaje
         _projectorInteractable.SetInteractionPrompt(on ? "[F] Turn off" : "[F] Turn on");
