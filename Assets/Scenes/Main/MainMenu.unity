@@ -2738,10 +2738,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b05dc759eba98874683b91ad494b41bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  audioActual: {fileID: 0}
-  audioNormal: {fileID: 0}
-  audioAlerta: {fileID: 0}
-  audioPerseguir: {fileID: 0}
+  audioActual: {fileID: 825703476}
+  audioNormal: {fileID: 8300000, guid: ff6bfb36325094c49b143af010be96c5, type: 3}
+  audioAlerta: {fileID: 8300000, guid: 38c71dc16404f3741922361abd6c0f67, type: 3}
+  audioPerseguir: {fileID: 8300000, guid: bf46514c706123a4bb426368fab6b0d7, type: 3}
   audioInicio: {fileID: 0}
   audioPausa: {fileID: 0}
   audioAjustes: {fileID: 0}
