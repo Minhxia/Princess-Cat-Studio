@@ -110,7 +110,10 @@ public class PauseMenuManager : MonoBehaviour
 
         // se pausa como tal el juego, se desactivan los controles
         IsPaused = true;
-        _cameraController.SetPaused(true);
+
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Pausa); // Se comunica al audio manager que se ha pausado el juego
+
+		_cameraController.SetPaused(true);
         DisableGameplayInput();
 
         Time.timeScale = 0f;
@@ -128,8 +131,11 @@ public class PauseMenuManager : MonoBehaviour
         _pausePanel.SetActive(false);
         _settingsPanel.SetActive(false);
 
-        // se restablece el estado anterior a la pausa
-        IsPaused = false;
+		// se restablece el estado anterior a la pausa
+
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.EnJuego); // Se comunica al AudioManager que se ha reanudado el juego
+
+		IsPaused = false;
         Time.timeScale = _previousTimeScale;
         AudioListener.pause = _previousAudioPause;
         _cursorWasLocked = false;
@@ -168,8 +174,11 @@ public class PauseMenuManager : MonoBehaviour
             return;
         }
 
-        // se resetean los valores
-        IsPaused = false;
+		// se resetean los valores
+
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Inicio); // Se comunica al AudioManager que se ha salido al menu
+
+		IsPaused = false;
         Time.timeScale = 1f;
         AudioListener.pause = false;
         Cursor.lockState = CursorLockMode.None;

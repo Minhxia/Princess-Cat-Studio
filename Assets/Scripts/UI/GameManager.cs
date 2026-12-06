@@ -133,7 +133,10 @@ public class GameManager : MonoBehaviour
             return;
         // y si es así, actualiza a la fase de derrota
         CurrentPhase = GamePhase.Defeat;
-        _gameEndController.Lose();
+
+		AudioManager.Instance?.resetearEstadosEnemigos(); // Al matar al jugador se resetea la lista de estados del AudioManager
+
+		_gameEndController.Lose();
     }
     #endregion
 }

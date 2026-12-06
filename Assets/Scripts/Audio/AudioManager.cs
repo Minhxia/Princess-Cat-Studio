@@ -165,6 +165,14 @@ public class AudioManager : MonoBehaviour
 			Debug.LogWarning("No se ha encontrado el audio para " + targetAudio);
 		}
 	}
+
+	public void resetearEstadosEnemigos()
+	{
+		estadosDeEnemigos.Clear();
+		estadoEnemigosActual = nivelAlertaEnemigos.Normal;
+		actualizarAudio();
+	}
+
 	// audioManager.enemyNewState(gameObject.GetInstanceID(), AudioManager.nivelAlertaEnemigos.Alerta);
 
 	// audioManager.setEstadoMenu(AudioManager.estadoMenuJuego.Pausa);
