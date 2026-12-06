@@ -30,7 +30,9 @@ public class MainMenuController : MonoBehaviour
             return;
         }
 
-        ShowMainMenu();
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Inicio); // Se comunica al AudioManager que se está en el menú de inicio
+
+		ShowMainMenu();
     }
 
     // Jugar
@@ -42,8 +44,9 @@ public class MainMenuController : MonoBehaviour
             Debug.LogError("[MainMenuController] La escena del juego no existe o no esta incluida en la lista de escenas de la build.", this);
             return;
         }
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.EnJuego); // Se comunica al AudioManager que se ha iniciado la partida
 
-        SceneManager.LoadScene(gameplaySceneName);
+		SceneManager.LoadScene(gameplaySceneName);
     }
 
     // Salir

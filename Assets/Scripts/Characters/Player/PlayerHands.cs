@@ -23,7 +23,12 @@ public class PlayerHands : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private PlayerArmsAnimator _armsAnimator;
 
-    private GameObject _leftUsedItem;
+	[Header("Audio")]
+	[SerializeField] private AudioSource _audioSource;
+	[SerializeField] private AudioClip _audioCogerItem;
+	[SerializeField] private AudioClip _audioSoltarItem;
+
+	private GameObject _leftUsedItem;
     private GameObject _rightUsedItem;
 
     private ChildCompanion _leftChild;
@@ -172,7 +177,10 @@ public class PlayerHands : MonoBehaviour
         if (_armsAnimator != null)
             _armsAnimator.PlayPickup(useLeftHand);
 
-        return true;
+		if (_audioSource != null && _audioCogerItem != null)
+			_audioSource.PlayOneShot(_audioCogerItem);
+
+		return true;
     }
     #endregion
 
@@ -209,7 +217,12 @@ public class PlayerHands : MonoBehaviour
 
         Debug.Log("[PlayerHands] Ha soltado el objeto: " + heldItem.name);
         heldItem = null;
-        return true;
+
+
+		if (_audioSource != null && _audioSoltarItem != null)
+			_audioSource.PlayOneShot(_audioSoltarItem);
+
+		return true;
     }
 
     // Intenta soltar el objeto o niño de la mano izquierda

@@ -24502,6 +24502,9 @@ MonoBehaviour:
   _leftItem: {fileID: 0}
   _rightItem: {fileID: 0}
   _armsAnimator: {fileID: 689109960}
+  _audioSource: {fileID: 689109959}
+  _audioCogerItem: {fileID: 0}
+  _audioSoltarItem: {fileID: 0}
 --- !u!114 &689109951
 MonoBehaviour:
   m_ObjectHideFlags: 0
