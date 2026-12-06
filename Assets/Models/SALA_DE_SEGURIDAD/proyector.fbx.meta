@@ -1,19 +1,9 @@
 fileFormatVersion: 2
-guid: 95ea0ed5d69759349a3c74a7ca71c548
+guid: 8385ad527473ad4439f3ddfd71104178
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: corcho
-    second: {fileID: 2100000, guid: cc4f77e92496c3d44a556d6efaf139bb, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: frente_corcho
-    second: {fileID: 2100000, guid: 31667ea8c0e7fbf42990363f0c5247e9, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
