@@ -21,6 +21,7 @@ public class CodePanel : MonoBehaviour
 
     [Header("Code")]
     [SerializeField] private string _correctCode = "5110";  // código numérico correcto
+    [SerializeField] private SecretDoorSensor _secretDoorSensor;
 
     [Header("Player controls")]
     [SerializeField] private Behaviour[] _playerInputComponents;  // para desactivarlos, como en la pausa
@@ -143,6 +144,8 @@ public class CodePanel : MonoBehaviour
 
         // se marca el puzzle como resuelto
         _isSolved = true;
+        // y se desbloque la puerta secreta   
+        _secretDoorSensor.Unlock();
         _successPending = true;
 
         // se muestra el feedback durante un momento

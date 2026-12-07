@@ -46,6 +46,20 @@ public class InteractableItem : MonoBehaviour
         //_interactionOutline.enabled = highlighted;
     }
 
+    // Permite cambiar a otro contorno dado
+    public void SetInteractionOutline(PickupOutline outline)
+    {
+        // si es sí mismo, sale
+        if (_interactionOutline == outline)
+            return;
+
+        // se "apaga" el actual
+        if (_interactionOutline != null)
+            _interactionOutline.SetHighlighted(false);
+        // y se "enciende" el que se ha dado
+        _interactionOutline = outline;
+    }
+
     // Permite cambiar el mensaje de interacción que muestra el gameobject
     public void SetInteractionPrompt(string interactionPrompt)
     {

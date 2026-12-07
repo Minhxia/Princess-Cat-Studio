@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using System.Collections;
 
 [RequireComponent(typeof(NavMeshAgent))]
 
@@ -117,24 +118,14 @@ public class ChildCompanion : MonoBehaviour
             _agent.updateRotation = false;
             _nextPathUpdate = Time.time;
 
-            // se calcula el vector para mirar en la dirección correspondiente
-            Vector3 directionToPlayer = _playerHands.transform.position - transform.position;
-            directionToPlayer.y = 0f;
-
-            // se gira al niño
-            if (directionToPlayer.sqrMagnitude > 0.0001f)
-            {
-                Quaternion targetRotation = Quaternion.LookRotation(directionToPlayer, Vector3.up);
-                transform.rotation = Quaternion.RotateTowards(
-                    transform.rotation,
-                    targetRotation,
-                    _waitingTurnSpeed * Time.deltaTime
-                );
-            }
+            // se gira hacia el jugador mientras espera
+            if (TryGetFacingRotation(_playerHands.transform, out Quaternion targetRotation))
+                TurnTowards(targetRotation);
 
             return;
         }
-        // se mantiene su rotación a dónde estuviera mirando antes
+
+        // si no,se mantiene su rotación a dónde estuviera mirando antes
         _agent.updateRotation = _previousUpdateRotation;
 
         if (Time.time < _nextPathUpdate)
@@ -225,6 +216,56 @@ public class ChildCompanion : MonoBehaviour
 
         // se asigna el camino calculado y se devuelve true
         return _agent.SetPath(_path);
+    }
+    #endregion
+
+    #region Rotation
+    // Realiza la rotación del niño para mirar hacia un objetivo (su padre)
+    public IEnumerator TurnToFace(Transform target)
+    {
+        if (_agent == null || target == null || !isActiveAndEnabled)
+            yield break;
+
+        // se calcula la dirección hacia la que girar
+        if (!TryGetFacingRotation(target, out Quaternion targetRotation))
+            yield break;
+
+        // se quita la rotación automática
+        bool previousUpdateRotation = _agent.updateRotation;
+        _agent.updateRotation = false;
+
+        while (Quaternion.Angle(transform.rotation, targetRotation) > 1f)
+        {
+            TurnTowards(targetRotation);
+            yield return null;
+        }
+
+        // se le vuelve a dar la rotación automática
+        transform.rotation = targetRotation;
+        _agent.updateRotation = previousUpdateRotation;
+    }
+
+    // Calcula el giro horizontal hacia el objetivo
+    private bool TryGetFacingRotation(Transform target, out Quaternion targetRotation)
+    {
+        targetRotation = transform.rotation;
+        if (target == null)
+            return false;
+
+        Vector3 direction = target.position - transform.position;
+        direction.y = 0f;
+        if (direction.sqrMagnitude <= 0.0001f)
+            return false;
+
+        targetRotation = Quaternion.LookRotation(direction, Vector3.up);
+        return true;
+    }
+
+    // Gira al niño solo un poco cada frame (rotación progresiva)
+    private void TurnTowards(Quaternion targetRotation)
+    {
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation, targetRotation, _waitingTurnSpeed * Time.deltaTime);
     }
     #endregion
 }

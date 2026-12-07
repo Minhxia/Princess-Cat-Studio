@@ -9,7 +9,10 @@ public class StatueCluePlaque : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private StatueTradePuzzle _puzzle;
+
+    [Header("Clue")]
     [SerializeField] private CluePanelUI _cluePanel;
+    [SerializeField, Min(0.1f)] private float _clueDuration = 4f;
 
     // Muestra el texto de la pista al interactuar con la placa
     public void Examine()
@@ -24,7 +27,7 @@ public class StatueCluePlaque : MonoBehaviour
 
         if (!_puzzle.IsReady) return;
 
-        if (_cluePanel.ShowClue(_puzzle.Clue))
+        if (_cluePanel.ShowTemporaryClue(_puzzle.Clue, _clueDuration))
         {
             // se realiza el cambio del destello de la placa a la lámpara solo la primera vez
             _puzzle.NotifyClueExamined();
