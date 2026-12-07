@@ -177,6 +177,7 @@ public class PauseMenuManager : MonoBehaviour
 		// se resetean los valores
 
 		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Inicio); // Se comunica al AudioManager que se ha salido al menu
+		AudioManager.Instance?.resetearEstadosEnemigos();
 
 		IsPaused = false;
         Time.timeScale = 1f;
