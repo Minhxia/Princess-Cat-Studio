@@ -7,6 +7,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: imagen_lona
+    second: {fileID: 2100000, guid: 0c89d9d6fe3648c40a9b1c3e9aeb97b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lona
+    second: {fileID: 2100000, guid: 754ae6106e425654ab0ade786a7ca71b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: lona_cuadro
     second: {fileID: 2100000, guid: ae1fb5388cdb5af44bbf17bfaa365e4f, type: 2}
   materials:
