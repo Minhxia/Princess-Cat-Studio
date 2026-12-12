@@ -10,7 +10,7 @@ public class ClosetInteraction : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private InteractableItem _bodyInteractable;    // armario entero
-    [SerializeField] private InteractableItem[] _doorInteractables;     // solo puertas
+    [SerializeField] private InteractableItem[] _doorInteractables; // solo puertas
     [SerializeField] private GameObject[] _closetObjects;
 
     [Header("Interaction prompts")]
@@ -30,8 +30,9 @@ public class ClosetInteraction : MonoBehaviour
 
         if (_animator.runtimeAnimatorController == null)
         {
-            Debug.LogError("[ClosetInteraction] Asigna AnimatorController.", this);
+            Debug.LogError("[ClosetInteraction] Asigna un AnimatorController.", this);
             enabled = false;
+            return;
         }
     }
 

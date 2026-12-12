@@ -2,13 +2,12 @@ using UnityEngine;
 
 [DisallowMultipleComponent]
 
-// AudioLowPassFilter permite atenuar las frecuencias agudas de los sonidos
 [RequireComponent(typeof(AudioSource), typeof(AudioLowPassFilter))]
 
 // Clase que reduce el volumen y atenúa los sonidos para se que escuchen menos.
 // Es decir, simula cómo cambia un sonido cuando hay un obstáculo entre su origen
 // y quien lo escucha. Así se consiguen sonidos "amortiguados".
-// Esta clase debe llevarla equipada el enemigo!
+// *Esta clase debe llevarla equipada el enemigo!
 public class SoundOclusion : MonoBehaviour
 {
     #region Variables

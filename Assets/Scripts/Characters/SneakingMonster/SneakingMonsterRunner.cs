@@ -266,7 +266,9 @@ public class SneakingMonsterRunner : BehaviourRunner
         return !Physics.Linecast(from, to, _obstacleLayers,
             QueryTriggerInteraction.Ignore);
     }
+    #endregion
 
+    #region Triggers
     // Control del contacto con el jugador:
     private void OnTriggerEnter(Collider other)
     {

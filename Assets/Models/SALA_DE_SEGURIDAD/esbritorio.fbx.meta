@@ -94,9 +94,26 @@ ModelImporter:
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
-      events: []
-      transformMask: []
-      maskType: 3
+      events:
+      - time: 0.92121226
+        functionName: OnOpenFinished
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      transformMask:
+      - path: 
+        weight: 1
+      - path: Cajon
+        weight: 1
+      - path: Cajon.001
+        weight: 0
+      - path: Cajon.002
+        weight: 0
+      - path: Mesa
+        weight: 0
+      maskType: 0
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 1
     - serializedVersion: 16
@@ -123,9 +140,26 @@ ModelImporter:
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
-      events: []
-      transformMask: []
-      maskType: 3
+      events:
+      - time: 0.9187879
+        functionName: OnCloseFinished
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      transformMask:
+      - path: 
+        weight: 1
+      - path: Cajon
+        weight: 1
+      - path: Cajon.001
+        weight: 0
+      - path: Cajon.002
+        weight: 0
+      - path: Mesa
+        weight: 0
+      maskType: 0
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 1
     - serializedVersion: 16
@@ -152,9 +186,26 @@ ModelImporter:
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
-      events: []
-      transformMask: []
-      maskType: 3
+      events:
+      - time: 0.9212122
+        functionName: OnOpenFinished
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 1
+        messageOptions: 0
+      transformMask:
+      - path: 
+        weight: 1
+      - path: Cajon
+        weight: 0
+      - path: Cajon.001
+        weight: 1
+      - path: Cajon.002
+        weight: 0
+      - path: Mesa
+        weight: 0
+      maskType: 0
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 1
     - serializedVersion: 16
@@ -181,9 +232,26 @@ ModelImporter:
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
-      events: []
-      transformMask: []
-      maskType: 3
+      events:
+      - time: 0.9212122
+        functionName: OnCloseFinished
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 1
+        messageOptions: 0
+      transformMask:
+      - path: 
+        weight: 1
+      - path: Cajon
+        weight: 0
+      - path: Cajon.001
+        weight: 1
+      - path: Cajon.002
+        weight: 0
+      - path: Mesa
+        weight: 0
+      maskType: 0
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 1
     - serializedVersion: 16
@@ -210,9 +278,26 @@ ModelImporter:
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
-      events: []
-      transformMask: []
-      maskType: 3
+      events:
+      - time: 0.92121214
+        functionName: OnOpenFinished
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 2
+        messageOptions: 0
+      transformMask:
+      - path: 
+        weight: 1
+      - path: Cajon
+        weight: 0
+      - path: Cajon.001
+        weight: 0
+      - path: Cajon.002
+        weight: 1
+      - path: Mesa
+        weight: 0
+      maskType: 0
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 1
     - serializedVersion: 16
@@ -239,9 +324,26 @@ ModelImporter:
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
-      events: []
-      transformMask: []
-      maskType: 3
+      events:
+      - time: 0.9187879
+        functionName: OnCloseFinished
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 2
+        messageOptions: 0
+      transformMask:
+      - path: 
+        weight: 1
+      - path: Cajon
+        weight: 0
+      - path: Cajon.001
+        weight: 0
+      - path: Cajon.002
+        weight: 1
+      - path: Mesa
+        weight: 0
+      maskType: 0
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 1
     - serializedVersion: 16
@@ -256,7 +358,7 @@ ModelImporter:
       cycleOffset: 0
       loop: 0
       hasAdditiveReferencePose: 0
-      loopTime: 1
+      loopTime: 0
       loopBlend: 0
       loopBlendOrientation: 0
       loopBlendPositionY: 0
@@ -269,8 +371,18 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events: []
-      transformMask: []
-      maskType: 3
+      transformMask:
+      - path: 
+        weight: 1
+      - path: Cajon
+        weight: 0
+      - path: Cajon.001
+        weight: 0
+      - path: Cajon.002
+        weight: 0
+      - path: Mesa
+        weight: 0
+      maskType: 0
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 1
     isReadable: 0
