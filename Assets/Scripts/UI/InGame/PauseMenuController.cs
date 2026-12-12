@@ -112,6 +112,7 @@ public class PauseMenuManager : MonoBehaviour
         IsPaused = true;
 
 		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Pausa); // Se comunica al audio manager que se ha pausado el juego
+		AudioManager.Instance?.reproducirSonidoPausa();
 
 		_cameraController.SetPaused(true);
         DisableGameplayInput();
@@ -140,8 +141,10 @@ public class PauseMenuManager : MonoBehaviour
         AudioListener.pause = _previousAudioPause;
         _cursorWasLocked = false;
 
-        // se vuelven a activar los controles
-        _cameraController.SetPaused(false);
+		AudioManager.Instance?.reproducirSonidoPausa();
+
+		// se vuelven a activar los controles
+		_cameraController.SetPaused(false);
         RestoreGameplayInput();
     }
 

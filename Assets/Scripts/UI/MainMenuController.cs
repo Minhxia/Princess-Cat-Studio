@@ -83,10 +83,23 @@ public class MainMenuController : MonoBehaviour
         _creditsPanel.SetActive(selectedPanel == _creditsPanel);
     }
 
-    #region Navigation Methods
-    public void ShowMainMenu() => ShowPanel(_mainMenuPanel);
-    public void ShowSettings() => ShowPanel(_settingsPanel);
+	#region Navigation Methods
+	// public void ShowMainMenu() => ShowPanel(_mainMenuPanel);
+	public void ShowMainMenu()
+	{
+		AudioManager.Instance?.reproducirSonidoBoton();
+		ShowPanel(_mainMenuPanel);
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Inicio);
+	}
+
+	public void ShowSettings() => ShowPanel(_settingsPanel);
     public void ShowAchievements() => ShowPanel(_achievementsPanel);
-    public void ShowCredits() => ShowPanel(_creditsPanel);
-    #endregion
+
+	// public void ShowCredits() => ShowPanel(_creditsPanel);
+	public void ShowCredits()
+	{
+		ShowPanel(_creditsPanel);
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Creditos);
+	}
+	#endregion
 }

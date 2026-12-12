@@ -53,9 +53,12 @@ MonoBehaviour:
   audioInicio: {fileID: 0}
   audioPausa: {fileID: 0}
   audioAjustes: {fileID: 0}
+  audioCreditos: {fileID: 8300000, guid: ab418d6676709594dbfc54c56eef2575, type: 3}
   audioEfectos: {fileID: 6170097221659898697}
   audioCogerObjeto: {fileID: 0}
   audioSoltarObjeto: {fileID: 0}
+  sonidoBoton: {fileID: 0}
+  sonidoPausa: {fileID: 0}
   volumenMaster: 1
   volumenMusica: 1
   volumenEfectos: 1

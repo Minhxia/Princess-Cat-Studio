@@ -19,7 +19,8 @@ public class AudioManager : MonoBehaviour
 		EnJuego = 0,
 		Inicio = 1,
 		Pausa = 2,
-		Ajustes = 3
+		Ajustes = 3,
+		Creditos = 4
 	}
 
 	// Se sepraan las pistas de audio en dos listas para tener uno con mayor prioridad que otro
@@ -28,19 +29,25 @@ public class AudioManager : MonoBehaviour
 	[SerializeField] private AudioClip audioNormal;
 	[SerializeField] private AudioClip audioAlerta;
 	[SerializeField] private AudioClip audioPerseguir;
+	// ------------------------------------------------------
 	[SerializeField] private AudioClip audioInicio;
 	[SerializeField] private AudioClip audioPausa; // ¿Cambiar este a la lista de juego?
 	[SerializeField] private AudioClip audioAjustes; // Poner música de tienda
+	[SerializeField] private AudioClip audioCreditos;
 
 	[Header("Efectos de sonido")]
 	[SerializeField] private AudioSource audioEfectos;
 	[SerializeField] private AudioClip audioCogerObjeto;
 	[SerializeField] private AudioClip audioSoltarObjeto;
+	[SerializeField] private AudioClip sonidoBoton;
+	[SerializeField] private AudioClip sonidoPausa;
 
 	[Header("Volumen")]
 	[SerializeField, Range(0f, 1f)] private float volumenMaster = 1f;
 	[SerializeField, Range(0f, 1f)] private float volumenMusica = 1f;
 	[SerializeField, Range(0f, 1f)] private float volumenEfectos = 1f;
+
+
 
 	public float VolumenMaster => volumenMaster;
 	public float VolumenMusica => volumenMusica;
@@ -65,6 +72,11 @@ public class AudioManager : MonoBehaviour
 
 		Instance = this;
 		DontDestroyOnLoad(gameObject);
+
+		if (audioEfectos != null) // Se utiliza para que el sonido de pausar/despausar se reproduzca independientemente del estado de pausa
+		{
+			audioEfectos.ignoreListenerPause = true;
+		}
 	}
 	private void Start()
 	{
@@ -152,6 +164,7 @@ public class AudioManager : MonoBehaviour
 				estadoMenuJuego.Inicio => audioInicio,
 				estadoMenuJuego.Pausa => audioPausa,
 				estadoMenuJuego.Ajustes => audioAjustes,
+				estadoMenuJuego.Creditos => audioCreditos,
 				_ => audioInicio
 			};
 		}
@@ -210,6 +223,24 @@ public class AudioManager : MonoBehaviour
 		{
 			audioEfectos.PlayOneShot(audioSoltarObjeto);
 		}
+	}
+
+	public void reproducirSonidoBoton()
+	{
+		if (audioEfectos == null || sonidoBoton == null) return;
+
+		aplicarVolumen();
+		audioEfectos.PlayOneShot(sonidoBoton);
+	}
+
+	public void reproducirSonidoPausa()
+	{
+		if (audioEfectos == null || sonidoPausa == null) return;
+
+
+		aplicarVolumen();
+		audioEfectos.PlayOneShot(sonidoPausa);
+
 	}
 
 	#endregion
