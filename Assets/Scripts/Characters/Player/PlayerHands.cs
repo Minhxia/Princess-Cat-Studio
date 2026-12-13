@@ -151,12 +151,14 @@ public class PlayerHands : MonoBehaviour
 
         // finalmente, el objeto se coloca en una mano
         item.transform.SetParent(grip, true);
+
         // cada objeto puede indicar cómo se coloca respecto a la mano (para evitar que
         // por ejemplo, la linterna gire al cogerla y apunte hacia arriba)
+        // AHORA también, se puede indicar una posición/rotación distintas para cada mano
         ItemHoldPose3D holdPose = item.GetComponent<ItemHoldPose3D>();
-        item.transform.SetLocalPositionAndRotation(
-            holdPose != null ? holdPose.LocalPosition : Vector3.zero,
-            holdPose != null ? holdPose.LocalRotation : Quaternion.identity);
+        Pose localPose = holdPose != null ? holdPose.GetLocalPose(useLeftHand) : Pose.identity;
+        item.transform.SetLocalPositionAndRotation(localPose.position, localPose.rotation);
+        
         // se coloca en la mano izquierda
         if (useLeftHand)
         {
@@ -252,7 +254,7 @@ public class PlayerHands : MonoBehaviour
 
         if (dropped && _armsAnimator != null)
             _armsAnimator.PlayDrop(false);
-        
+
         return dropped;
     }
     #endregion
