@@ -19,20 +19,39 @@ public class AudioManager : MonoBehaviour
 		EnJuego = 0,
 		Inicio = 1,
 		Pausa = 2,
-		Ajustes = 3
+		Ajustes = 3,
+		Creditos = 4
 	}
 
 	// Se sepraan las pistas de audio en dos listas para tener uno con mayor prioridad que otro
-	[SerializeField] private AudioSource audioActual;
+	[Header("Música de ambiente")]
+	[SerializeField] private AudioSource audioMusicaActual;
 	[SerializeField] private AudioClip audioNormal;
 	[SerializeField] private AudioClip audioAlerta;
 	[SerializeField] private AudioClip audioPerseguir;
-
-
+	// ------------------------------------------------------
 	[SerializeField] private AudioClip audioInicio;
 	[SerializeField] private AudioClip audioPausa; // ¿Cambiar este a la lista de juego?
 	[SerializeField] private AudioClip audioAjustes; // Poner música de tienda
+	[SerializeField] private AudioClip audioCreditos;
 
+	[Header("Efectos de sonido")]
+	[SerializeField] private AudioSource audioEfectos;
+	[SerializeField] private AudioClip audioCogerObjeto;
+	[SerializeField] private AudioClip audioSoltarObjeto;
+	[SerializeField] private AudioClip sonidoBoton;
+	[SerializeField] private AudioClip sonidoPausa;
+
+	[Header("Volumen")]
+	[SerializeField, Range(0f, 1f)] private float volumenMaster = 1f;
+	[SerializeField, Range(0f, 1f)] private float volumenMusica = 1f;
+	[SerializeField, Range(0f, 1f)] private float volumenEfectos = 1f;
+
+
+
+	public float VolumenMaster => volumenMaster;
+	public float VolumenMusica => volumenMusica;
+	public float VolumenEfectos => volumenEfectos;
 
 	private nivelAlertaEnemigos estadoEnemigosActual = nivelAlertaEnemigos.Normal;
 
@@ -41,7 +60,7 @@ public class AudioManager : MonoBehaviour
 
 	// Diccionario que guarda el nivel de alerta de los enemigos por su ID
 	private readonly Dictionary<EntityId, nivelAlertaEnemigos> estadosDeEnemigos = new Dictionary<EntityId, nivelAlertaEnemigos>();
-
+	#region Música
 	// El awake sirve para que el audio manager sobreviva entre escenas
 	private void Awake()
 	{
@@ -53,16 +72,23 @@ public class AudioManager : MonoBehaviour
 
 		Instance = this;
 		DontDestroyOnLoad(gameObject);
+
+		if (audioEfectos != null) // Se utiliza para que el sonido de pausar/despausar se reproduzca independientemente del estado de pausa
+		{
+			audioEfectos.ignoreListenerPause = true;
+		}
 	}
 	private void Start()
 	{
 		// Se activa el loop de serie
-		if (audioActual != null)
+		if (audioMusicaActual != null)
 		{
-			audioActual.loop = true;
+			audioMusicaActual.loop = true;
 		}
 
+		aplicarVolumen();
 		actualizarAudio();
+
 	}
 
 	// Los enemigos notificarán al script cuando se cambie de estado de comportamiento
@@ -118,7 +144,7 @@ public class AudioManager : MonoBehaviour
 	private void actualizarAudio()
 	{
 		// Si se actualiza erroneamente no hace nada
-		if (audioActual == null)
+		if (audioMusicaActual == null)
 		{
 			return;
 		}
@@ -138,6 +164,7 @@ public class AudioManager : MonoBehaviour
 				estadoMenuJuego.Inicio => audioInicio,
 				estadoMenuJuego.Pausa => audioPausa,
 				estadoMenuJuego.Ajustes => audioAjustes,
+				estadoMenuJuego.Creditos => audioCreditos,
 				_ => audioInicio
 			};
 		}
@@ -154,17 +181,107 @@ public class AudioManager : MonoBehaviour
 			};
 		}
 
-		if (targetAudio != null && audioActual.clip != targetAudio)
+		if (targetAudio != null)
 		{
-			audioActual.Stop();
-			audioActual.clip = targetAudio;
-			audioActual.Play();
-		}
-		else if (targetAudio == null)
-		{
-			Debug.LogWarning("No se ha encontrado el audio para " + targetAudio);
+
+			if (audioMusicaActual.clip != targetAudio)
+			{
+				audioMusicaActual.Stop();
+				audioMusicaActual.clip = targetAudio;
+				audioMusicaActual.Play();
+			}
+
+		}else{
+			audioMusicaActual.Stop();
+			audioMusicaActual.clip = null;
+			Debug.LogWarning("No se ha encontrado el audio para " + menuActual);
 		}
 	}
+
+	public void resetearEstadosEnemigos()
+	{
+		estadosDeEnemigos.Clear();
+		estadoEnemigosActual = nivelAlertaEnemigos.Normal;
+		actualizarAudio();
+	}
+
+	#endregion
+
+	#region Efectos de sonido
+
+	public void reproducirCogerObjeto()
+	{
+		if (audioEfectos != null && audioCogerObjeto != null)
+		{
+			audioEfectos.PlayOneShot(audioCogerObjeto);
+		}
+	}
+
+	public void reproducirSoltarObjeto()
+	{
+		if (audioEfectos != null && audioSoltarObjeto != null)
+		{
+			audioEfectos.PlayOneShot(audioSoltarObjeto);
+		}
+	}
+
+	public void reproducirSonidoBoton()
+	{
+		if (audioEfectos == null || sonidoBoton == null) return;
+
+		aplicarVolumen();
+		audioEfectos.PlayOneShot(sonidoBoton);
+	}
+
+	public void reproducirSonidoPausa()
+	{
+		if (audioEfectos == null || sonidoPausa == null) return;
+
+
+		aplicarVolumen();
+		audioEfectos.PlayOneShot(sonidoPausa);
+
+	}
+
+	#endregion
+
+	#region Volumen
+
+	public void setVolumenMaster(float nuevoVolumen)
+	{
+		volumenMaster = Mathf.Clamp01(nuevoVolumen); // Se asegura de que el valor dado no se salga del rano de 0 a 1
+		aplicarVolumen();
+
+		Debug.Log("Nuevo master: " + volumenMaster);
+	}
+
+	public void setVolumenMusica(float nuevoVolumen)
+	{
+		volumenMusica = Mathf.Clamp01(nuevoVolumen); // Se asegura de que el valor dado no se salga del rano de 0 a 1
+		aplicarVolumen();
+	}
+
+	public void setVolumenEfectos(float nuevoVolumen)
+	{
+		volumenEfectos = Mathf.Clamp01(nuevoVolumen); // Se asegura de que el valor dado no se salga del rano de 0 a 1
+		aplicarVolumen();
+	}
+
+	private void aplicarVolumen()
+	{
+		if (audioMusicaActual != null)
+		{
+			audioMusicaActual.volume = volumenMusica * volumenMaster;
+		}
+
+		if (audioEfectos != null)
+		{
+			audioEfectos.volume = volumenEfectos * volumenMaster;
+		}
+	}
+
+	#endregion
+
 	// audioManager.enemyNewState(gameObject.GetInstanceID(), AudioManager.nivelAlertaEnemigos.Alerta);
 
 	// audioManager.setEstadoMenu(AudioManager.estadoMenuJuego.Pausa);

@@ -30,7 +30,9 @@ public class MainMenuController : MonoBehaviour
             return;
         }
 
-        ShowMainMenu();
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Inicio); // Se comunica al AudioManager que se está en el menú de inicio
+
+		ShowMainMenu();
     }
 
     // Jugar
@@ -42,8 +44,9 @@ public class MainMenuController : MonoBehaviour
             Debug.LogError("[MainMenuController] La escena del juego no existe o no esta incluida en la lista de escenas de la build.", this);
             return;
         }
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.EnJuego); // Se comunica al AudioManager que se ha iniciado la partida
 
-        SceneManager.LoadScene(gameplaySceneName);
+		SceneManager.LoadScene(gameplaySceneName);
     }
 
     // Salir
@@ -80,10 +83,23 @@ public class MainMenuController : MonoBehaviour
         _creditsPanel.SetActive(selectedPanel == _creditsPanel);
     }
 
-    #region Navigation Methods
-    public void ShowMainMenu() => ShowPanel(_mainMenuPanel);
-    public void ShowSettings() => ShowPanel(_settingsPanel);
+	#region Navigation Methods
+	// public void ShowMainMenu() => ShowPanel(_mainMenuPanel);
+	public void ShowMainMenu()
+	{
+		AudioManager.Instance?.reproducirSonidoBoton();
+		ShowPanel(_mainMenuPanel);
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Inicio);
+	}
+
+	public void ShowSettings() => ShowPanel(_settingsPanel);
     public void ShowAchievements() => ShowPanel(_achievementsPanel);
-    public void ShowCredits() => ShowPanel(_creditsPanel);
-    #endregion
+
+	// public void ShowCredits() => ShowPanel(_creditsPanel);
+	public void ShowCredits()
+	{
+		ShowPanel(_creditsPanel);
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Creditos);
+	}
+	#endregion
 }
