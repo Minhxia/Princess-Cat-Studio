@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System;
 
 // Clase que gestiona la interacción del jugador con objetos recogibles
 // o interactuables (de puzzles)
@@ -11,7 +12,11 @@ public class PlayerItemInteraction : MonoBehaviour
     [SerializeField] private Transform _firstPersonCamera;
     [SerializeField, Min(0.1f)] private float _pickupRadius = 2.5f;
     [SerializeField, Min(0f)] private float _pickupCenterHeight = 1f;
-    [SerializeField, Range(0.01f, 0.9f)] private float _aimTolerance = 0.18f;
+    [SerializeField, Range(0.01f, 0.9f)] private float _aimTolerance = 0.25f;
+    // para poder recoger un objeto que esté justo debajo del jugador
+    [SerializeField] private Transform _feetPickupPoint;
+    [SerializeField, Min(0.1f)] private float _feetPickupRadius = 0.4f;
+    [SerializeField, Range(-1f, 0f)] private float _feetTolerance = -0.5f;
 
     [Header("Interaction layers")]
     [SerializeField] private LayerMask _pickupLayerMask;
@@ -218,66 +223,6 @@ public class PlayerItemInteraction : MonoBehaviour
         }
     }
 
-    // Intenta encontrar un objeto al alcance del jugador y si lo hay, lo devuelve
-    // (este tiene que estar dentro del área de recogida y el jugador tiene que estar mirando hacia él)
-    /*private bool TryFindPickupItem(out GameObject item)
-    {
-        item = null;
-
-        if (_firstPersonCamera == null)
-        {
-            Debug.LogWarning("[PlayerItemInteraction] No se ha asignado la cámara en primera persona!");
-            return false;
-        }
-
-        // se buscan los objetos dentro del área de recogida del jugador
-        // (si hay una pared delante del objeto, no se detecta, es decir, no se puede
-        // coger un objeto atravesando la pared)
-        Vector3 center = transform.position + Vector3.up * _pickupCenterHeight;
-        Collider[] nearby = Physics.OverlapSphere(
-            center,
-            _pickupRadius,
-            _pickupLayerMask,
-            QueryTriggerInteraction.Ignore
-        );
-
-        // se realiza un raycast desde la cámara para determinar qué objeto está mirando
-        // (primero el que está justo en el centro de la mirada)
-        float maxRayDistance = _pickupRadius + Vector3.Distance(_firstPersonCamera.position, center);
-        if (Physics.Raycast(
-            _firstPersonCamera.position,
-            _firstPersonCamera.forward,
-            out RaycastHit rayHit,
-            maxRayDistance,
-            Physics.DefaultRaycastLayers,
-            QueryTriggerInteraction.Ignore)
-            && TryGetNearbyItem(rayHit.collider, nearby, out item))
-        {
-            //Debug.Log("[PlayerItemInteraction] Hay un objeto al alcance del jugador con RayCast.");
-            return true;
-        }
-
-        // en caso de que el raycast (un rayo finao) no haya seleccionado nada, se realiza
-        // un spherecast (un rayo más grueso) por si acaso el objeto no está justo en el centro
-        // de la mirada
-        if (Physics.SphereCast(
-            _firstPersonCamera.position,
-            _aimTolerance,
-            _firstPersonCamera.forward,
-            out RaycastHit sphereHit,
-            maxRayDistance,
-            Physics.DefaultRaycastLayers,
-            QueryTriggerInteraction.Ignore)
-            && TryGetNearbyItem(sphereHit.collider, nearby, out item))
-        {
-            //Debug.Log("[PlayerItemInteraction] Hay un objeto al alcance del jugador con SphereCast.");
-            return true;
-        }
-
-        //Debug.Log("[PlayerItemInteraction] No hay ningún objeto al alcance del jugador.");
-        return false;
-    }*/
-
     // Intenta encontrar un objeto recogible o interactuable (éste tiene que estar 
     // dentro del área de recogida y el jugador tiene que estar mirando hacia él)
     private bool TryFindInteractionItem(out GameObject item, out InteractableItem interactable)
@@ -292,8 +237,6 @@ public class PlayerItemInteraction : MonoBehaviour
         }
 
         // se buscan los objetos dentro del área de recogida del jugador
-        // (si hay una pared delante del objeto, no se detecta, es decir, no se puede
-        // coger un objeto atravesando la pared)
         Vector3 center = transform.position + Vector3.up * _pickupCenterHeight;
         // se buscan los objetos en las 2 capas
         int interactionLayers = _pickupLayerMask | _interactLayerMask;
@@ -329,22 +272,75 @@ public class PlayerItemInteraction : MonoBehaviour
         // en caso de que el raycast (un rayo finao) no haya seleccionado nada, se realiza
         // un spherecast (un rayo más grueso) por si acaso el objeto no está justo en el centro
         // de la mirada
-        if (Physics.SphereCast(
+        // AHORA se buscan todos los objetos dentro de ese margen (para detectar mejor los objetos pequeños)
+        RaycastHit[] sphereHits = Physics.SphereCastAll(
             _firstPersonCamera.position,
-            _aimTolerance,
+            _aimTolerance,                  // radio de la esfera
             _firstPersonCamera.forward,
-            out RaycastHit sphereHit,
             maxRayDistance,
-            Physics.DefaultRaycastLayers,
-            QueryTriggerInteraction.Ignore)
-            && TryGetNearbyItem(sphereHit.collider, nearby, out item, out interactable))
+            interactionLayers, // se detectan los recogibles o interactuables, y se ignora el resto (como el suelo)
+            QueryTriggerInteraction.Ignore
+        );
+        // se ordenan los impactos por distancia (del más cercano al más lejano)
+        Array.Sort(sphereHits, CompareHitDistances);
+        foreach (RaycastHit sphereHit in sphereHits)
         {
-            //Debug.Log("[PlayerItemInteraction] Hay un objeto al alcance del jugador con SphereCast.");
+            // se comprueba si el impacto corresponde a un objeto válido, si no pasa al siguiente
+            if (!TryGetNearbyItem(
+                sphereHit.collider, nearby,
+                out GameObject candidateItem,
+                out InteractableItem candidateInteractable))
+            {
+                continue;
+            }
+
+            // se calcula la dirección hacia el objeto
+            Vector3 targetPoint = sphereHit.distance > 0f
+                ? sphereHit.point                   // punto de impacto con el collider del objeto
+                : sphereHit.collider.bounds.center; // collider del objeto dentro de la esfera
+            Vector3 direction = targetPoint - _firstPersonCamera.position;
+            // y se ignora si está detrás de la cámara (del jugador)
+            if (Vector3.Dot(_firstPersonCamera.forward, direction) < 0f)
+                continue;
+
+            // se comprueba que no haya nada delante del objeto
+            if (Physics.Raycast(
+                    _firstPersonCamera.position,
+                    direction.normalized,
+                    out RaycastHit obstacle,
+                    direction.magnitude,
+                    Physics.DefaultRaycastLayers,
+                    QueryTriggerInteraction.Ignore)
+                // si el rayo impacta contra un obstáculo (como una pared)
+                && obstacle.collider != sphereHit.collider)
+            {
+                // se permite el impacto con otro collider del mismo objeto
+                if (!TryGetNearbyItem(
+                    obstacle.collider, nearby,
+                    out GameObject visibleItem,
+                    out InteractableItem visibleInteractable)
+                    || visibleItem != candidateItem
+                    || visibleInteractable != candidateInteractable)
+                {
+                    continue;
+                }
+            }
+
+            // se guardan las referencias del objeto y se indica que se ha encontrado un
+            // objeto que se puede coger/interactuar
+            item = candidateItem;
+            interactable = candidateInteractable;
             return true;
         }
 
-        //Debug.Log("[PlayerItemInteraction] No hay ningún objeto al alcance del jugador.");
-        return false;
+        // si no se ha encontrado ningún objeto, se comprueba si hay alguno en los pies
+        return TryFindPickupAtFeet(nearby, out item);
+    }
+
+    // Compara la distancia de dos impactos
+    private int CompareHitDistances(RaycastHit a, RaycastHit b)
+    {
+        return a.distance.CompareTo(b.distance);
     }
 
     // Intenta encontrar un objeto al alcance del jugador que esté siendo mirado
@@ -414,6 +410,96 @@ public class PlayerItemInteraction : MonoBehaviour
     }
     #endregion
 
+    #region Feet
+    // Intenta encontrar un objeto al alcance del jugador que esté situado debajo de él,
+    // cerca de los pies de sus pies 
+    private bool TryFindPickupAtFeet(Collider[] nearby, out GameObject item)
+    {
+        item = null;
+
+        // solo se permite si el jugador mira hacia abajo, para evitar coger un objeto
+        // mirando al frente por ejemplo
+        if (_feetPickupPoint == null || _firstPersonCamera.forward.y > _feetTolerance)
+            return false;
+
+        Vector3 center = _feetPickupPoint.position;
+        float closestDistance = _feetPickupRadius * _feetPickupRadius;
+
+        foreach (Collider collider in nearby)
+        {
+            // se comprueba que sea un objeto recogible
+            if (!TryGetNearbyItem(
+                collider, nearby,
+                out GameObject candidateItem,
+                out InteractableItem candidateInteractable)
+                || candidateItem == null)
+            {
+                continue;
+            }
+
+            // se obtiene el punto del collider más cercano a los pies
+            Vector3 targetPoint = collider.ClosestPoint(center);
+            // y se calcula su distancia
+            float distance = (targetPoint - center).sqrMagnitude;
+            // para comprobar si se puede coger, si no sale
+            if (distance > closestDistance)
+                continue;
+
+            // se obtiene el punto del objeto más cercano a la cámara,
+            // para comprobar si se puede alcanzar el objeto desde dicha cámara
+            Vector3 visiblePoint =
+                collider.ClosestPoint(_firstPersonCamera.position);
+
+            // se comprueba que no haya obstáculos
+            if (!CanReachPickupAtFeet(collider, visiblePoint))
+                continue;
+
+            // se guarda el objeto
+            closestDistance = distance;
+            item = candidateItem;
+        }
+
+        return item != null;
+    }
+
+    // Comprueba si se puede alcanzar el objeto situado bajo el jugador, es decir,
+    // si algún obstáculo delante de él
+    private bool CanReachPickupAtFeet(Collider targetCollider, Vector3 targetPoint)
+    {
+        Vector3 direction = targetPoint - _firstPersonCamera.position;
+
+        if (direction.sqrMagnitude < 0.000001f)
+            return true;
+
+        // como el objeto está debajo del jugador, el rayo puede colisionar con el
+        // propio jugador
+        RaycastHit[] hits = Physics.RaycastAll(
+            _firstPersonCamera.position,
+            direction.normalized,
+            direction.magnitude,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore
+        );
+
+        foreach (RaycastHit hit in hits)
+        {
+            // se ignoran los colliders del jugador
+            if (hit.collider.transform.IsChildOf(transform))
+                continue;
+
+            // se ignoran los colliders del objeto que queremos recoger
+            if (hit.collider.attachedRigidbody == targetCollider.attachedRigidbody)
+                continue;
+
+            // hay un obstáculo entre ambos
+            return false;
+        }
+
+        return true;
+    }
+
+    #endregion
+
     #region Drop
     // Intenta soltar el objeto de la mano izquierda
     public void TryDropLeft()
@@ -464,6 +550,15 @@ public class PlayerItemInteraction : MonoBehaviour
         Gizmos.DrawLine(origin - right, end - right);
         Gizmos.DrawLine(origin + up, end + up);
         Gizmos.DrawLine(origin - up, end - up);
+
+        // zona de recogida junto a los pies
+        if (_feetPickupPoint != null)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(
+                _feetPickupPoint.position,
+                _feetPickupRadius);
+        }
     }
     #endregion
 }
