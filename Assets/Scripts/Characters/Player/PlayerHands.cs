@@ -11,9 +11,13 @@ public class PlayerHands : MonoBehaviour
     [SerializeField] private Transform _leftHandGrip;
     [SerializeField] private Transform _rightHandGrip;
 
-    // para poder comenzar con un objeto equipado desde el inicio (en principio, alguna luz)
+    // para poder comenzar con un objeto equipado desde el inicio (en principio, el mechero)
     [Header("Starting item")]
     [SerializeField] private GameObject _startingItem;
+
+    [Header("Drop settings")]
+    [SerializeField] private Transform _firstPersonCamera;  // desde dónde se suelta el objeto
+    [SerializeField] private LayerMask _dropObstacleMask;   // capas de las paredes, suelo, muebles, etc.
 
     // este campo no hay que rellenarlo en el Inspector, es solo info para debug
     [Header("Held items (runtime, do not fill)")]
@@ -23,14 +27,15 @@ public class PlayerHands : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private PlayerArmsAnimator _armsAnimator;
 
-	private GameObject _leftUsedItem;
+    private GameObject _leftUsedItem;
     private GameObject _rightUsedItem;
+    private float _dropCheckRadius = 0.15f; // radio de seguridad para soltar el objeto (por defecto)
 
     private ChildCompanion _leftChild;
     private ChildCompanion _rightChild;
     #endregion
 
-    #region Getters&Properties
+    #region Getters
     // OBJETOS
     public GameObject LeftItem => _leftItem;
     public GameObject RightItem => _rightItem;
@@ -158,7 +163,7 @@ public class PlayerHands : MonoBehaviour
         ItemHoldPose3D holdPose = item.GetComponent<ItemHoldPose3D>();
         Pose localPose = holdPose != null ? holdPose.GetLocalPose(useLeftHand) : Pose.identity;
         item.transform.SetLocalPositionAndRotation(localPose.position, localPose.rotation);
-        
+
         // se coloca en la mano izquierda
         if (useLeftHand)
         {
@@ -174,14 +179,14 @@ public class PlayerHands : MonoBehaviour
         if (_armsAnimator != null)
             _armsAnimator.PlayPickup(useLeftHand);
 
-		AudioManager.Instance?.reproducirCogerObjeto();
+        AudioManager.Instance?.reproducirCogerObjeto();
 
-		return true;
+        return true;
     }
     #endregion
 
     #region Drop
-    // Intenta soltar un objeto
+    // Intenta soltar un objeto o un niño
     private bool TryDrop(ref GameObject heldItem)
     {
         if (heldItem == null)
@@ -189,6 +194,10 @@ public class PlayerHands : MonoBehaviour
             Debug.Log("[PlayerHands] No hay ningún objeto para soltar.");
             return false;
         }
+
+        // se comprueba si puede soltar el objeto sin que atraviese paredes, suelo, etc.
+        if (!CanDropItem(heldItem))
+            return false;
 
         // al soltar el objeto, solo se conserva la posición del padre
         heldItem.transform.SetParent(null, true);
@@ -214,12 +223,12 @@ public class PlayerHands : MonoBehaviour
         Debug.Log("[PlayerHands] Ha soltado el objeto: " + heldItem.name);
         heldItem = null;
 
-		AudioManager.Instance?.reproducirSoltarObjeto();
+        AudioManager.Instance?.reproducirSoltarObjeto();
 
-		return true;
+        return true;
     }
 
-    // Intenta soltar el objeto o niño de la mano izquierda
+    // Intenta soltar el objeto o un niño de la mano izquierda
     public bool TryDropLeft()
     {
         bool dropped;
@@ -241,7 +250,7 @@ public class PlayerHands : MonoBehaviour
         return dropped;
     }
 
-    // Intenta soltar el objeto o niño de la mano derecha
+    // Intenta soltar el objeto o un niño de la mano derecha
     public bool TryDropRight()
     {
         bool dropped;
@@ -261,6 +270,69 @@ public class PlayerHands : MonoBehaviour
             _armsAnimator.PlayDrop(false);
 
         return dropped;
+    }
+
+    // Comprueba si hay espacio suficiente para soltar el objeto
+    private bool CanDropItem(GameObject heldItem)
+    {
+        // si no hay ningún objeto, sale
+        if (heldItem == null)
+            return false;
+
+        Vector3 origin = _firstPersonCamera.position;   // posición de la cámara
+        // se obtiene el radio de seguridad y el centro del objeto
+        GetDropCheckRadius(heldItem, out Vector3 target, out float radius);
+
+        Vector3 direction = target - origin;
+        float distance = direction.magnitude;   // distancia entre la cámara y el objeto
+
+        // primero se comprueba si el objeto ya está dentro de un obstáculo (pared, mueble)
+        if (Physics.CheckSphere(target, _dropCheckRadius, _dropObstacleMask, QueryTriggerInteraction.Ignore))
+        {
+            //Debug.Log("[PlayerHands] Puede soltar el objeto? " + false);
+            return false;
+        }
+
+        // se comprueba si la cámara y el objeto están prácticamente en el mismo punto
+        if (distance < 0.001f)
+            return true;
+
+        direction.Normalize();
+
+        // después, se comprueba si el objeto ha traspasado directamente el collider de la pared
+        // por ejemplo, y esa pared queda entre la cámara y el objeto
+        bool blocked = Physics.SphereCast(
+            origin,
+            _dropCheckRadius,   // radio de la esfera para hacer la comprobación
+            direction,
+            out _,  // no interesa esta información
+            distance,
+            _dropObstacleMask,
+            QueryTriggerInteraction.Ignore
+        );
+
+        // se devuelve el resultado contrario, porque si sí está dentro o ha atravesado un obstáculo
+        // NO se puede soltar
+        //Debug.Log("[PlayerHands] Puede soltar el objeto? " + !blocked);
+        return !blocked;
+    }
+
+    // Obtiene el radio de seguridad y el centro del objeto que se usa para comprobar si se
+    // puede soltar
+    private void GetDropCheckRadius(GameObject item, out Vector3 center, out float radius)
+    {
+        ItemDropSettings settings = item.GetComponent<ItemDropSettings>();
+
+        if (settings != null)
+        {
+            center = settings.Center;
+            radius = settings.Radius;
+        }
+        else
+        {
+            center = item.transform.position;
+            radius = _dropCheckRadius;
+        }
     }
     #endregion
 
@@ -451,5 +523,38 @@ public class PlayerHands : MonoBehaviour
         else if (_rightChild == child)
             _rightChild = null;
     }
+    #endregion
+
+    #region Debug
+#if UNITY_EDITOR
+    private void OnDrawGizmosSelected()
+    {
+        DrawDropGizmos(_leftItem);
+        DrawDropGizmos(_rightItem);
+    }
+
+    // Dibuja el radio de seguridad de un objeto
+    private void DrawDropGizmos(GameObject heldItem)
+    {
+        if (heldItem == null || _firstPersonCamera == null)
+            return;
+        
+         GetDropCheckRadius(heldItem, out Vector3 center, out float radius);
+
+        // se comprueba si se puede soltar el objeto
+        bool canDrop = CanDropItem(heldItem);
+
+        // para pintar el radio de verde o rojo
+        if (canDrop)
+            Gizmos.color = Color.green;
+        else
+            Gizmos.color = Color.red;
+
+        // esfera
+        Gizmos.DrawWireSphere(center, radius);
+        // vector de la cámara a la esfera
+        Gizmos.DrawLine(_firstPersonCamera.position, center);
+    }
+#endif
     #endregion
 }

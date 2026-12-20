@@ -521,6 +521,7 @@ public class PlayerItemInteraction : MonoBehaviour
     #endregion
 
     #region Debug
+    #if UNITY_EDITOR
     // Debug visual de la zona de recogida + mirada del jugador
     private void OnDrawGizmosSelected()
     {
@@ -560,5 +561,6 @@ public class PlayerItemInteraction : MonoBehaviour
                 _feetPickupRadius);
         }
     }
+    #endif
     #endregion
 }

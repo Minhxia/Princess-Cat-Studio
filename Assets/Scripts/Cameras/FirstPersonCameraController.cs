@@ -40,7 +40,7 @@ public class FirstPersonCameraController : MonoBehaviour
     public bool CanUseHandObjects { get; private set; }
     #endregion
 
-    #region Unity Methods
+    #region Unity
     private void Awake()
     {
         _characterController = GetComponent<CharacterController>();
@@ -129,7 +129,7 @@ public class FirstPersonCameraController : MonoBehaviour
     }
     #endregion
 
-    #region Other Methods
+    #region Other
     // Cursor bloqueado: el cursor se oculta y al mover el ratón se gira la cámara.
     // Cursor desbloqueado/liberado: el cursor se muestra y se puede hacer click en los menús.
 
