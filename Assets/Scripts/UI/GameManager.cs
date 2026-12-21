@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
     public bool IsPlaying => CurrentPhase == GamePhase.Playing;
     public int RescuedChildrenCount => _rescuedChildren.Count;  // recuento de niños rescatados
     public int RequiredChildren => _requiredChildren;
+    [SerializeField]
+    private PlayerDeathSeequence playerDeathSequence;
     #endregion
 
     #region Unity
@@ -121,6 +123,11 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Lose
+    public void CompleteLose()
+    {
+        if (_gameEndController != null)
+            _gameEndController.Lose();
+    }
     // Termina el juego con derrota
     public void Lose()
     {
@@ -128,15 +135,22 @@ public class GameManager : MonoBehaviour
             || !_gameEndController.isActiveAndEnabled)
             return;
 
-        // se comprueba si se puede terminar la partida
         if (!_gameEndController.CanEndGame())
             return;
-        // y si es así, actualiza a la fase de derrota
+
         CurrentPhase = GamePhase.Defeat;
 
-		AudioManager.Instance?.resetearEstadosEnemigos(); // Al matar al jugador se resetea la lista de estados del AudioManager
+        AudioManager.Instance?.resetearEstadosEnemigos();
 
-		_gameEndController.Lose();
+        if (playerDeathSequence != null)
+        {
+            playerDeathSequence.SerAtrapado();
+        }
+        else
+        {
+            Debug.LogError("[GameManager] PlayerDeathSequence no está asignado.");
+            _gameEndController.Lose();
+        }
     }
     #endregion
 }

@@ -45,11 +45,22 @@ public class FirstPersonCameraController : MonoBehaviour
     {
         _characterController = GetComponent<CharacterController>();
 
-        #if !UNITY_EDITOR && UNITY_WEBGL
+#if !UNITY_EDITOR && UNITY_WEBGL
             // se sincroniza el estado del cursor en Unity con el del navegador, es decir,
             // si el cursor se desbloquea en el navegador al pulsar ESC, se desbloquea también en Unity
             WebGLInput.stickyCursorLock = false;
-        #endif
+#endif
+        Camera cam = _firstPersonCamera.GetComponent<Camera>();
+
+        Debug.Log("Cámara encontrada: " + (cam != null));
+
+        if (cam != null)
+        {
+            Debug.Log("Cámara activa: " + cam.enabled);
+            Debug.Log("GameObject activo: " + cam.gameObject.activeInHierarchy);
+            Debug.Log("Render Texture: " + cam.targetTexture);
+            Debug.Log("Target Display: " + cam.targetDisplay);
+        }
 
         UnlockCursor();
     }
