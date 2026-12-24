@@ -32,7 +32,7 @@ public class PlayerFootSteps : MonoBehaviour
     private float _originalFootstepVolume;  // volumen original de los pasos (ya que cambia al agaccharse)
     #endregion
 
-    #region Unity Methos
+    #region Unity
     private void Awake()
     {
         _characterController = GetComponent<CharacterController>();
@@ -113,19 +113,19 @@ public class PlayerFootSteps : MonoBehaviour
     }
     #endregion
 
-    #region Audio Methods
+    #region Audio
     // Da un paso
     private void MakeFootStep(bool running)
     {
         bool crounching = _characterMovement.IsCrouching;
 
         running = running && !crounching;   // agachado se usan los mismo clips que al andar
-        AudioClip clip = PickClip(running ? runClips : walkClips);
+        AudioClip clip = GetRandomClip(running ? runClips : walkClips);
         // en caso de que esté corriendo y no haya audios disponibles, se usan
         // los de andar
         if(clip == null && running)
         {
-            clip = PickClip(walkClips);
+            clip = GetRandomClip(walkClips);
         }
 
         if (_audioSource != null && clip != null)
@@ -151,14 +151,13 @@ public class PlayerFootSteps : MonoBehaviour
 
     // Elige aleatoriamente un clip de sonido (andar, correr) entre varios, para dar
     // más realismo
-    private AudioClip PickClip(AudioClip[] clips)
+    private AudioClip GetRandomClip(AudioClip[] clips)
     {
         if (clips == null || clips.Length == 0)
         {
-            Debug.Log("[PlayerFootSteps] No hay audios entre los que elegir.");
+            Debug.Log("[PlayerFootSteps]No hay clips de sonido asignados en el Inspector.");
             return null;
         }
-
         // se elige un clip de sonido aleatoriamente
         return clips[Random.Range(0, clips.Length)];
     }

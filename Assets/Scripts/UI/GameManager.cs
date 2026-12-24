@@ -61,6 +61,11 @@ public class GameManager : MonoBehaviour
             Debug.LogError("[GameManager] Asigna GameEndController en el Inspector.", this);
     }
 
+    private void Start()
+    {
+        AudioManager.Music(MusicId.Museum);
+    }
+
     private void OnDestroy()
     {
         // al destruirse, se resetea la referencia a la instancia
@@ -140,7 +145,7 @@ public class GameManager : MonoBehaviour
 
         CurrentPhase = GamePhase.Defeat;
 
-        AudioManager.Instance?.resetearEstadosEnemigos();
+        //AudioManager.Instance?.resetearEstadosEnemigos();
 
         if (playerDeathSequence != null)
         {

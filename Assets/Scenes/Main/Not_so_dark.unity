@@ -637,7 +637,7 @@ PrefabInstance:
     - target: {fileID: 332264005394372630, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1217550400}
+      objectReference: {fileID: 0}
     - target: {fileID: 332264005394372630, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -665,7 +665,7 @@ PrefabInstance:
     - target: {fileID: 678408941795831516, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1217550400}
+      objectReference: {fileID: 0}
     - target: {fileID: 678408941795831516, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -729,7 +729,7 @@ PrefabInstance:
     - target: {fileID: 2293801331490072487, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1217550400}
+      objectReference: {fileID: 0}
     - target: {fileID: 2293801331490072487, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -7569,15 +7569,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundOclusion
   _listener: {fileID: 0}
+  _maxDistanceVolume: 20
+  _clearVolumen: 1
   _occlusionLayer:
     serializedVersion: 2
     m_Bits: 0
-  _clearVolumen: 1
-  _clearCutoff: 22000
   _blockedVolumen: 0.3
-  _blockedCutoff: 1200
   _smoothingSpeed: 5
-  _maxDistanceVolume: 20
+  _checkInterval: 0.15
 --- !u!114 &244458605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7590,10 +7589,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209f64c8750511647afe773756881b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHearing
-  _hearingSensivity: 1
+  _hearingSensitivity: 1
+  _hearingPoint: {fileID: 0}
   _soundObstaclesLayer:
     serializedVersion: 2
     m_Bits: 0
+  _blockedRadiusMultiplier: 0.35
 --- !u!82 &244458606
 AudioSource:
   m_ObjectHideFlags: 0
@@ -12507,7 +12508,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!136 &317544528
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -24407,7 +24408,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 650343502}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
   m_Name: 
@@ -25449,15 +25450,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundOclusion
   _listener: {fileID: 0}
+  _maxDistanceVolume: 20
+  _clearVolumen: 1
   _occlusionLayer:
     serializedVersion: 2
     m_Bits: 0
-  _clearVolumen: 1
-  _clearCutoff: 22000
   _blockedVolumen: 0.3
-  _blockedCutoff: 1200
   _smoothingSpeed: 5
-  _maxDistanceVolume: 20
+  _checkInterval: 0.15
 --- !u!114 &675961968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25470,10 +25470,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209f64c8750511647afe773756881b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHearing
-  _hearingSensivity: 1
+  _hearingSensitivity: 1
+  _hearingPoint: {fileID: 0}
   _soundObstaclesLayer:
     serializedVersion: 2
     m_Bits: 0
+  _blockedRadiusMultiplier: 0.35
 --- !u!82 &675961969
 AudioSource:
   m_ObjectHideFlags: 0
@@ -26464,7 +26466,7 @@ AudioSource:
   m_GameObject: {fileID: 689109949}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 4752961438979777068, guid: c7d1365598d267a42bb138d4db506f46, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -26475,11 +26477,11 @@ AudioSource:
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  DopplerLevel: 0
+  MinDistance: 2
+  MaxDistance: 15
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -26512,7 +26514,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -26542,7 +26544,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -41090,15 +41092,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundOclusion
   _listener: {fileID: 0}
+  _maxDistanceVolume: 20
+  _clearVolumen: 1
   _occlusionLayer:
     serializedVersion: 2
     m_Bits: 0
-  _clearVolumen: 1
-  _clearCutoff: 22000
   _blockedVolumen: 0.3
-  _blockedCutoff: 1200
   _smoothingSpeed: 5
-  _maxDistanceVolume: 20
+  _checkInterval: 0.15
 --- !u!114 &1095335023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41111,10 +41112,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209f64c8750511647afe773756881b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHearing
-  _hearingSensivity: 1
+  _hearingSensitivity: 1
+  _hearingPoint: {fileID: 0}
   _soundObstaclesLayer:
     serializedVersion: 2
     m_Bits: 0
+  _blockedRadiusMultiplier: 0.35
 --- !u!82 &1095335024
 AudioSource:
   m_ObjectHideFlags: 0
@@ -44362,74 +44365,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 5.108, y: 23.654, z: -1.356}
---- !u!1001 &1217550399
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 37.16902
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 18.21414
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6644317305497073493, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_Name
-      value: AudioManager
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
---- !u!114 &1217550400 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4097006767726361891, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-  m_PrefabInstance: {fileID: 1217550399}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b05dc759eba98874683b91ad494b41bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
 --- !u!1001 &1234224350
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46447,15 +46382,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundOclusion
   _listener: {fileID: 0}
+  _maxDistanceVolume: 20
+  _clearVolumen: 1
   _occlusionLayer:
     serializedVersion: 2
     m_Bits: 0
-  _clearVolumen: 1
-  _clearCutoff: 22000
   _blockedVolumen: 0.3
-  _blockedCutoff: 1200
   _smoothingSpeed: 5
-  _maxDistanceVolume: 20
+  _checkInterval: 0.15
 --- !u!114 &1299978293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46468,10 +46402,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209f64c8750511647afe773756881b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHearing
-  _hearingSensivity: 1
+  _hearingSensitivity: 1
+  _hearingPoint: {fileID: 0}
   _soundObstaclesLayer:
     serializedVersion: 2
     m_Bits: 0
+  _blockedRadiusMultiplier: 0.35
 --- !u!82 &1299978294
 AudioSource:
   m_ObjectHideFlags: 0
@@ -66374,6 +66310,7 @@ MonoBehaviour:
   _playerHands: {fileID: 689109950}
   _gameEndController: {fileID: 695906738}
   _victoryDelaySeconds: 2.5
+  playerDeathSequence: {fileID: 0}
 --- !u!1001 &1937354130
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72736,7 +72673,6 @@ SceneRoots:
   - {fileID: 654740162}
   - {fileID: 1621931544}
   - {fileID: 2125877049}
-  - {fileID: 1217550399}
   - {fileID: 982512725}
   - {fileID: 659647107}
   - {fileID: 1995855049}

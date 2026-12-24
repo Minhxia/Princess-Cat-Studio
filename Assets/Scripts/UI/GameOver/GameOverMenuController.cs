@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 // Clase que gestiona la escena de final de partida (animación de victoria o derrota)
 public class GameOverMenuController : MonoBehaviour
 {
-    [Header("Canvas panels")]    
+    [Header("Canvas panels")]
     [SerializeField] private GameObject _victoryPanel;
     [SerializeField] private GameObject _defeatPanel;
 
@@ -15,7 +15,7 @@ public class GameOverMenuController : MonoBehaviour
 
     private void Start()
     {
-        if ( _victoryPanel == null || _defeatPanel == null)
+        if (_victoryPanel == null || _defeatPanel == null)
         {
             Debug.LogError("[GameOverMenuController] Tienes que asignar los paneles de victoria y derrota.", this);
             return;
@@ -23,6 +23,11 @@ public class GameOverMenuController : MonoBehaviour
 
         _victoryPanel.SetActive(GameResultData.HasWon);
         _defeatPanel.SetActive(!GameResultData.HasWon);
+
+        if (!GameResultData.HasWon)
+            AudioManager.Music(MusicId.GameOver);
+        else
+            AudioManager.Instance.StopMusic();
     }
 
     // Carga una escena

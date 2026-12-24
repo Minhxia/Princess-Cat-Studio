@@ -179,7 +179,7 @@ public class PlayerHands : MonoBehaviour
         if (_armsAnimator != null)
             _armsAnimator.PlayPickup(useLeftHand);
 
-        AudioManager.Instance?.reproducirCogerObjeto();
+        //AudioManager.Instance?.reproducirCogerObjeto();
 
         return true;
     }
@@ -223,7 +223,7 @@ public class PlayerHands : MonoBehaviour
         Debug.Log("[PlayerHands] Ha soltado el objeto: " + heldItem.name);
         heldItem = null;
 
-        AudioManager.Instance?.reproducirSoltarObjeto();
+        //AudioManager.Instance?.reproducirSoltarObjeto();
 
         return true;
     }

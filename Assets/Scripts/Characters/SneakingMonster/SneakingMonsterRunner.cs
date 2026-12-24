@@ -70,15 +70,12 @@ public class SneakingMonsterRunner : BehaviourRunner
         // creación de la FSM
         FSM monster = new FSM();
 
-		// ESTADOS:
-		// --BACKUP--
-		/*
+		// ESTADOS:		
         State wait = monster.CreateState("Esperar", new FunctionalAction(waitAction.Begin, waitAction.Tick, null));
         State chase = monster.CreateState("Perseguir", new FunctionalAction(chaseAction.Begin, chaseAction.Tick, null));
         State stop = monster.CreateState("Parar", new FunctionalAction(stopAction.Begin, stopAction.Tick, null));
         State returnHome = monster.CreateState("Reiniciar", new FunctionalAction(returnAction.Begin, returnAction.Tick, null));
-        */
-
+        /*
         // Aquí se dice lo mismo pero con dos acciones adicionales
 		State wait = monster.CreateState("Esperar", new FunctionalAction(() =>
 		{
@@ -106,7 +103,7 @@ public class SneakingMonsterRunner : BehaviourRunner
 			returnAction.Begin();
 			notificarAudio(AudioManager.nivelAlertaEnemigos.Normal);
 		}, returnAction.Tick, null));
-
+        */
 		State kill = monster.CreateState("Matar", new FunctionalAction(killAction.Begin, killAction.Tick, null));
 
 		// PERCEPCIONES:
@@ -299,12 +296,12 @@ public class SneakingMonsterRunner : BehaviourRunner
         Gizmos.DrawWireSphere(Application.isPlaying ? _homePosition : transform.position,
             _zoneRadius);
     }
-	private void notificarAudio(AudioManager.nivelAlertaEnemigos estado)
+	/*private void notificarAudio(AudioManager.nivelAlertaEnemigos estado)
 	{
 		if (AudioManager.Instance != null)
 		{
 			AudioManager.Instance.enemyNewState(gameObject.GetEntityId(), estado);
 		}
-	}
+	}*/
 	#endregion
 }
