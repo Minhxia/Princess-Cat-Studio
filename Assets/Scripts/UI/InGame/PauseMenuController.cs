@@ -60,8 +60,9 @@ public class PauseMenuManager : MonoBehaviour
         if (_codePanel != null && _codePanel.IsOpen)    return;
 
         Keyboard keyboard = Keyboard.current;
-        // se comprueba ESC, que abre el menú de pausa
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        // se comprueban ESC y TAB, que abren el menú de pausa
+        if (keyboard != null && (keyboard.tabKey.wasPressedThisFrame
+                || keyboard.escapeKey.wasPressedThisFrame))
         {
             // si está jugando, se pausa
             if (!IsPaused)

@@ -55,11 +55,11 @@ MonoBehaviour:
     pitchVariation: 0
   _musicLibrary:
   - id: 0
-    clip: {fileID: 8300000, guid: d9140123454298044b5c5102876e5622, type: 3}
+    clip: {fileID: 8300000, guid: 80896b952538f6640a9ad2737ea69db1, type: 3}
     volume: 0.3
   - id: 1
     clip: {fileID: 8300000, guid: b5ea9b93b38f5f543a956f66126e6af0, type: 3}
-    volume: 1
+    volume: 0.7
   - id: 3
     clip: {fileID: 8300000, guid: e85c9b9f173405342af6ec35cd78ea9a, type: 3}
     volume: 0.3
