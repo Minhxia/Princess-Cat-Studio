@@ -9,34 +9,34 @@ public class SettingsAudioUI : MonoBehaviour
 
 	private void OnEnable()
 	{
-		if (AudioManager.Instance == null) return;
+		if (AudioManager_ml.Instance == null) return;
 
 		if (masterSlider != null)
 		{
 			// Reajusta el slider al valor que se tenía previamente, si es que había uno
-			masterSlider.SetValueWithoutNotify(AudioManager.Instance.VolumenMaster);
+			masterSlider.SetValueWithoutNotify(AudioManager_ml.Instance.VolumenMaster);
 			// Limpia conexiones anteriores a esta
 			masterSlider.onValueChanged.RemoveAllListeners(); 
 			// Al cambiar el valor que se tiene se enchufa con la instancia existente de audioManager (como una teleoperadora antigua)
-			masterSlider.onValueChanged.AddListener(AudioManager.Instance.setVolumenMaster); 
+			masterSlider.onValueChanged.AddListener(AudioManager_ml.Instance.setVolumenMaster); 
 
 		}
 
 		if (musicaSlider != null)
 		{
 
-			musicaSlider.SetValueWithoutNotify(AudioManager.Instance.VolumenMusica);
+			musicaSlider.SetValueWithoutNotify(AudioManager_ml.Instance.VolumenMusica);
 			musicaSlider.onValueChanged.RemoveAllListeners();
-			musicaSlider.onValueChanged.AddListener(AudioManager.Instance.setVolumenMusica);
+			musicaSlider.onValueChanged.AddListener(AudioManager_ml.Instance.setVolumenMusica);
 
 		}
 
 		if (efectosSlider != null)
 		{
 		
-			efectosSlider.SetValueWithoutNotify(AudioManager.Instance.VolumenEfectos);
+			efectosSlider.SetValueWithoutNotify(AudioManager_ml.Instance.VolumenEfectos);
 			efectosSlider.onValueChanged.RemoveAllListeners();
-			efectosSlider.onValueChanged.AddListener(AudioManager.Instance.setVolumenEfectos);
+			efectosSlider.onValueChanged.AddListener(AudioManager_ml.Instance.setVolumenEfectos);
 		}
 	}
 }

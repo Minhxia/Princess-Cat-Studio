@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1065211526001517567
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3456624208339190359}
+  - component: {fileID: 4158120376130155773}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3456624208339190359
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1065211526001517567}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 78.71985, y: 0, z: 19.26086}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4158120376130155773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1065211526001517567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8ee7221acfc194d9bed80a89643770, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  _mixer: {fileID: 24100000, guid: c7d1365598d267a42bb138d4db506f46, type: 2}
+  _uiOutput: {fileID: 7804189132804113471, guid: c7d1365598d267a42bb138d4db506f46, type: 2}
+  _musicOutput: {fileID: -6680387708966270229, guid: c7d1365598d267a42bb138d4db506f46, type: 2}
+  _sfxLibrary:
+  - id: 2
+    clips:
+    - {fileID: 8300000, guid: 4437ab38069216b44a5855c3805136ca, type: 3}
+    volume: 1
+    pitchVariation: 0
+  _musicLibrary:
+  - id: 0
+    clip: {fileID: 8300000, guid: 80896b952538f6640a9ad2737ea69db1, type: 3}
+    volume: 0.3
+  - id: 1
+    clip: {fileID: 8300000, guid: b5ea9b93b38f5f543a956f66126e6af0, type: 3}
+    volume: 0.7
+  - id: 3
+    clip: {fileID: 8300000, guid: e85c9b9f173405342af6ec35cd78ea9a, type: 3}
+    volume: 0.3
+  _sfxVoices: 6
+  _musicFadeSeconds: 0.75
