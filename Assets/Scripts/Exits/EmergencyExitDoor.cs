@@ -13,13 +13,12 @@ public class EmergencyExitDoor : MonoBehaviour
     private bool _wantsOpen;
     private bool _fullyOpen;
     private bool _isUnlocked;
-    private bool _playerInside;
     #endregion
 
     public bool IsFullyOpen => _fullyOpen;  // indica si la puerta está abierta por completo
     public bool IsUnlocked => _isUnlocked;  // indica si la puerta está desbloqueada
 
-
+    #region Unity
     private void Awake()
     {
         // se guardan las referencias
@@ -34,38 +33,22 @@ public class EmergencyExitDoor : MonoBehaviour
         body.useGravity = false;
     }
 
-    #region Triggers
-    // Apertura de la puerta cuando el jugador está dentro del collider
-    private void OnTriggerEnter(Collider other)
+    // Apertura de la puerta, mientras el jugador se encuentre enfrente de la puerta
+    private void OnTriggerStay(Collider other)
     {
-        if (other != _playerCollider)
-            return;
-
-        _playerInside = true;
-
-        TryOpenForPlayer();
-    }
-
-    // Cierre de la puerta cuando el jugador sale del collider
-    private void OnTriggerExit(Collider other)
-    {
-        if (other != _playerCollider)
-            return;
-
-        _playerInside = false;
-
-        SetOpen(false);
+        // en caso de que el jugador ya esté delante cuando desbloquee la salida
+        TryOpenForPlayer(other);
     }
     #endregion
 
     // Comprueba si se puede abrir la puerta
-    private void TryOpenForPlayer()
+    private void TryOpenForPlayer(Collider other)
     {
-        if (_playerInside && _gameManager != null
-            && _gameManager.IsPlaying && _isUnlocked)
-        {
+        if (other != _playerCollider || _gameManager == null)
+            return;
+
+        if (_gameManager.IsPlaying && _isUnlocked)
             SetOpen(true);
-        }
     }
 
     // Abre la puerta
@@ -93,9 +76,6 @@ public class EmergencyExitDoor : MonoBehaviour
             return true;
 
         _isUnlocked = true;
-        // si el jugador ya está dentro del trigger, se abre directamente
-        TryOpenForPlayer();
-
         Debug.Log("[EmergencyExitDoor] Puerta de emergencia desbloqueada.", this);
         return true;
     }

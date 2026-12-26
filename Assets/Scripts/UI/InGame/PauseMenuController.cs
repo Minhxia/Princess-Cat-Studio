@@ -60,9 +60,8 @@ public class PauseMenuManager : MonoBehaviour
         if (_codePanel != null && _codePanel.IsOpen)    return;
 
         Keyboard keyboard = Keyboard.current;
-        // se comprueban ESC y TAB, que abren el menú de pausa
-        if (keyboard != null && (keyboard.tabKey.wasPressedThisFrame
-                || keyboard.escapeKey.wasPressedThisFrame))
+        // se comprueba ESC, que abre el menú de pausa
+        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
             // si está jugando, se pausa
             if (!IsPaused)
@@ -112,8 +111,8 @@ public class PauseMenuManager : MonoBehaviour
         // se pausa como tal el juego, se desactivan los controles
         IsPaused = true;
 
-		//AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Pausa); // Se comunica al audio manager que se ha pausado el juego
-		//AudioManager.Instance?.reproducirSonidoPausa();
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Pausa); // Se comunica al audio manager que se ha pausado el juego
+		AudioManager.Instance?.reproducirSonidoPausa();
 
 		_cameraController.SetPaused(true);
         DisableGameplayInput();
@@ -132,16 +131,17 @@ public class PauseMenuManager : MonoBehaviour
         // se desactivan los menús
         _pausePanel.SetActive(false);
         _settingsPanel.SetActive(false);
-		
-		//AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.EnJuego); // Se comunica al AudioManager que se ha reanudado el juego
-        
-        // se restablece el estado anterior a la pausa
+
+		// se restablece el estado anterior a la pausa
+
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.EnJuego); // Se comunica al AudioManager que se ha reanudado el juego
+
 		IsPaused = false;
         Time.timeScale = _previousTimeScale;
         AudioListener.pause = _previousAudioPause;
         _cursorWasLocked = false;
 
-		//AudioManager.Instance?.reproducirSonidoPausa();
+		AudioManager.Instance?.reproducirSonidoPausa();
 
 		// se vuelven a activar los controles
 		_cameraController.SetPaused(false);
@@ -175,12 +175,13 @@ public class PauseMenuManager : MonoBehaviour
             Debug.LogError("[PauseMenuController] La escena del menú principal no está disponible " +
                 "en el Build Profile: " + _mainMenuSceneName, this);
             return;
-        }		
+        }
 
-		//AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Inicio); // Se comunica al AudioManager que se ha salido al menu
-		//AudioManager.Instance?.resetearEstadosEnemigos();
-        
-        // se resetean los valores
+		// se resetean los valores
+
+		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Inicio); // Se comunica al AudioManager que se ha salido al menu
+		AudioManager.Instance?.resetearEstadosEnemigos();
+
 		IsPaused = false;
         Time.timeScale = 1f;
         AudioListener.pause = false;
