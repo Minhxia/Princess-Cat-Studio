@@ -7,28 +7,34 @@ using BehaviourAPI.Core;
 public class StunAction
 {
     private readonly NavMeshAgent _agent;
+    private float stun = 3f;
+    private float stuntime;
+    private bool stunacaba;
 
-    public StunAction(NavMeshAgent agent)
+    private float speed;
+    public StunAction(NavMeshAgent agent, MonoBehaviour coroutineRunner)
     {
         _agent = agent;
     }
 
     public void Begin()
     {
-        DelayedAction(3f);
+        Debug.Log("Llega");
+        speed = _agent.speed;
+        _agent.isStopped = true;
+        stuntime = Time.time + stun;
+        stunacaba = false;
     }
 
-    IEnumerator DelayedAction(float delay1)
-    {
-        float i = _agent.speed;
-        _agent.speed = 0;
-        yield return new WaitForSeconds(delay1);
-        _agent.speed = i;
-        
-    }
-
+    
     public Status Tick()
     {
-        return Status.Success;
+        if (Time.time >= stuntime) 
+        { 
+            stunacaba = true;
+            _agent.speed = speed;
+            return Status.Success;
+        }
+        return Status.Running;
     }
 }

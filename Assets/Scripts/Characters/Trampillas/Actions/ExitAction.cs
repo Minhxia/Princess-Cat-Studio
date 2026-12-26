@@ -17,7 +17,7 @@ public class ExitAction
 
     public void Begin() 
     { 
-    _monstruo.transform.position = _fuera.transform.position;
+    _monstruo.GetComponent<Renderer>().enabled = true; 
     }
     public Status Tick()
     {
