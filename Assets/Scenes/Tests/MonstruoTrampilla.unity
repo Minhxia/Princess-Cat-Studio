@@ -11478,7 +11478,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &796094916
 Transform:
   m_ObjectHideFlags: 0
@@ -16557,7 +16557,7 @@ GameObject:
   - component: {fileID: 1093088668}
   m_Layer: 0
   m_Name: MonstruoTram
-  m_TagString: Untagged
+  m_TagString: Monstruo
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16570,7 +16570,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1093088663}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9999982, z: -0, w: 0.0019319353}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 43.07, y: 1.04, z: 47.5}
   m_LocalScale: {x: 1.55, y: 1.71, z: 1.69}
   m_ConstrainProportionsScale: 0
@@ -16673,18 +16673,24 @@ MonoBehaviour:
   executeOnLoop: 1
   interruptOptions: 0
   _player: {fileID: 689109957}
+  _playerVisionTarget: {fileID: 1444470183}
   _trampillas:
   - {fileID: 1247353248}
   - {fileID: 857690218}
   _trampa: {fileID: 8632868557123526991, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
   _dentro: {fileID: 1247353248}
   _fuera: {fileID: 857690218}
-  _range: 6
+  _range: 8
   _moveSpeed: 3
   _repathSeconds: 0.2
   _homeTolerance: 0.3
-  _vision: {fileID: 796094915}
-  _taser: {fileID: 258448912}
+  _visionRange: 10
+  _visionAngle: 95
+  _sightObstacles:
+    serializedVersion: 2
+    m_Bits: 2043
+  _vision: {fileID: 796094916}
+  _taser: {fileID: 1563756640}
 --- !u!195 &1093088669
 NavMeshAgent:
   m_ObjectHideFlags: 0
