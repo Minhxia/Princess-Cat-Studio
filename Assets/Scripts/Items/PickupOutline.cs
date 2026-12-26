@@ -15,6 +15,7 @@ public class PickupOutline : MonoBehaviour
     #region Variables
     [Header("Outline")]
     [SerializeField] private Material _outlineMaterial;
+    [SerializeField] private Material _maskMaterial; // para la técnica stencil
     [SerializeField] private bool _smoothNormals = true;
 
     // si está vacío, se usan todo los MeshRenderer del objeto y sus hijos
@@ -22,15 +23,19 @@ public class PickupOutline : MonoBehaviour
 
     private readonly List<MeshRenderer> _sourceRenderers = new List<MeshRenderer>(); // originales del objeto
     private readonly List<MeshRenderer> _outlineRenderers = new List<MeshRenderer>(); // auxiliares del contorno
+    private readonly List<MeshRenderer> _maskRenderers = new List<MeshRenderer>(); // máscaras stencil
     private readonly List<Mesh> _createdMeshes = new List<Mesh>(); // mallas nuevas que se crean para suavizar las normales
     #endregion
 
-    #region Unity Methods
+    #region Unity
     private void Awake()
     {
-        if (_outlineMaterial == null)
+        // ambos materiales son necesarios para dibujar el contorno con stencil
+        if (_outlineMaterial == null || _maskMaterial == null
+            || _outlineMaterial.shader.name != "Custom/PickupOutlineStencil"
+            || _maskMaterial.shader.name != "Custom/PickupOutlineMask")
         {
-            Debug.LogWarning("[PickupOutline] Asigna el material del contorno en el Inspector.", this);
+            Debug.LogWarning("[PickupOutline] Asigna los materiales de contorno stencil y máscara en el Inspector.", this);
             return;
         }
 
@@ -59,8 +64,7 @@ public class PickupOutline : MonoBehaviour
             else if (_smoothNormals)
             {
                 Debug.LogWarning("[PickupOutline] La malla: " + outlineMesh.name + ",  no es legible. " +
-                    "El contorno usará las normales originales. Si aparecen cortes en la esquinas, activa " +
-                    " Read/Write en las opciones de importación del modelo.");
+                    "Se puede activar Read/Write en las opciones de importación del modelo.");
             }
 
             // se crea la copia del objeto como hijo
@@ -104,9 +108,32 @@ public class PickupOutline : MonoBehaviour
             ));
             outlineRenderer.localBounds = bounds;
 
+            // MÁSCARA
+            // se crea la máscara sin ensanchar para marcar la silueta original
+            // se crea una copia del objeto para la máscara
+            GameObject maskObject = Instantiate(outlineObject, sourceRenderer.transform, false);
+            maskObject.name = "PickupOutlineMask";
+
+            // se asigna la malla del objeto a la máscara
+            MeshFilter maskFilter = maskObject.GetComponent<MeshFilter>();
+            maskFilter.sharedMesh = sourceFilter.sharedMesh;
+
+            MeshRenderer maskRenderer = maskObject.GetComponent<MeshRenderer>();
+            maskRenderer.enabled = false;
+            maskRenderer.localBounds = sourceRenderer.localBounds;
+
+            // se asigna el material a la máscara
+            Material[] maskMaterials = new Material[maskFilter.sharedMesh.subMeshCount];
+            for (int i = 0; i < maskMaterials.Length; i++)
+            {
+                maskMaterials[i] = _maskMaterial;
+            }
+            maskRenderer.sharedMaterials = maskMaterials;
+
             // se guardan las referencias
             _sourceRenderers.Add(sourceRenderer);
             _outlineRenderers.Add(outlineRenderer);
+            _maskRenderers.Add(maskRenderer);
         }
     }
 
@@ -114,7 +141,7 @@ public class PickupOutline : MonoBehaviour
     private void OnDisable()
     {
         SetHighlighted(false);
-        
+
     }
 
     // Limpieza de todo lo que ha creado al destruirse
@@ -126,6 +153,12 @@ public class PickupOutline : MonoBehaviour
                 Destroy(outlineRenderer.gameObject);
         }
 
+        foreach (MeshRenderer maskRenderer in _maskRenderers)
+        {
+            if (maskRenderer != null)
+                Destroy(maskRenderer.gameObject);
+        }
+
         foreach (Mesh mesh in _createdMeshes)
         {
             if (mesh != null)
@@ -134,17 +167,21 @@ public class PickupOutline : MonoBehaviour
     }
     #endregion
 
-    #region Other Methods
+    #region Other
     // Muestra u oculta el contorno del objeto (la copia)
     public void SetHighlighted(bool highlighted)
     {
         for (int i = 0; i < _outlineRenderers.Count; i++)
         {
+            // AHORA se activan el contorno y la máscara
+            bool visible = highlighted && _sourceRenderers[i] != null
+                && _sourceRenderers[i].enabled;
+
+            if (_maskRenderers[i] != null)
+                _maskRenderers[i].enabled = visible;
+
             if (_outlineRenderers[i] != null)
-            {
-                _outlineRenderers[i].enabled = highlighted && _sourceRenderers[i] != null
-                    && _sourceRenderers[i].enabled;
-            }
+                _outlineRenderers[i].enabled = visible;
         }
     }
 
