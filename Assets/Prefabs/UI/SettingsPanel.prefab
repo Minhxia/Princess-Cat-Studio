@@ -831,6 +831,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1813342064428381568}
   - component: {fileID: 332264005394372630}
+  - component: {fileID: 8950469792560007447}
   m_Layer: 5
   m_Name: VolumeSlider
   m_TagString: Untagged
@@ -911,6 +912,20 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8950469792560007447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2536693823431639868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea13f5d1f21f7424f9f46119faa0d025, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeSlider
+  _channel: 1
+  _playFeedback: 0
 --- !u!1 &2542823989550330584
 GameObject:
   m_ObjectHideFlags: 0
@@ -1058,6 +1073,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4972956720878394157}
   - component: {fileID: 678408941795831516}
+  - component: {fileID: 6419631413507646108}
   m_Layer: 5
   m_Name: VolumeSlider
   m_TagString: Untagged
@@ -1138,6 +1154,20 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6419631413507646108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2684262660292110654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea13f5d1f21f7424f9f46119faa0d025, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeSlider
+  _channel: 0
+  _playFeedback: 0
 --- !u!1 &3056934701896696178
 GameObject:
   m_ObjectHideFlags: 0
@@ -1151,7 +1181,7 @@ GameObject:
   - component: {fileID: 5736643956593739648}
   - component: {fileID: 6264845608028657764}
   m_Layer: 5
-  m_Name: MusicVolumePanel
+  m_Name: SfxVolumePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1250,7 +1280,6 @@ GameObject:
   - component: {fileID: 8225945431644719891}
   - component: {fileID: 189264006218640033}
   - component: {fileID: 5952216230593886899}
-  - component: {fileID: 6724128191354097890}
   m_Layer: 5
   m_Name: SettingsPanel
   m_TagString: Untagged
@@ -1335,21 +1364,6 @@ MonoBehaviour:
   _controlsPanel: {fileID: 1649699998038676032}
   _audioButton: {fileID: 2236930486843391059}
   _controlsButton: {fileID: 701606554830190782}
---- !u!114 &6724128191354097890
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3326403088948266513}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4b6321062a9c5fa4ba46c7a8bf738798, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SettingsAudioUI
-  masterSlider: {fileID: 678408941795831516}
-  musicaSlider: {fileID: 2293801331490072487}
-  efectosSlider: {fileID: 332264005394372630}
 --- !u!1 &3429100137438316219
 GameObject:
   m_ObjectHideFlags: 0
@@ -2796,6 +2810,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2819590416764532862}
   - component: {fileID: 2293801331490072487}
+  - component: {fileID: 1878689480310543401}
   m_Layer: 5
   m_Name: VolumeSlider
   m_TagString: Untagged
@@ -2876,6 +2891,20 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1878689480310543401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6708713553047243399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea13f5d1f21f7424f9f46119faa0d025, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeSlider
+  _channel: 2
+  _playFeedback: 1
 --- !u!1 &7065224157860377525
 GameObject:
   m_ObjectHideFlags: 0
@@ -2941,7 +2970,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SFX Volume
+  m_text: Music Volume
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d54114195b53fa843ade9b4d0a5579e2, type: 2}
   m_sharedMaterial: {fileID: 5739004438695616368, guid: d54114195b53fa843ade9b4d0a5579e2, type: 2}
@@ -3078,7 +3107,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Music Volume
+  m_text: SFX Volume
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d54114195b53fa843ade9b4d0a5579e2, type: 2}
   m_sharedMaterial: {fileID: 5739004438695616368, guid: d54114195b53fa843ade9b4d0a5579e2, type: 2}
@@ -3473,7 +3502,7 @@ GameObject:
   - component: {fileID: 1499237652020032271}
   - component: {fileID: 7617267816143603727}
   m_Layer: 5
-  m_Name: SFXVolumePanel
+  m_Name: MusicVolumePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3727,9 +3756,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
   m_Padding:
-    m_Left: 100
-    m_Right: 100
-    m_Top: 50
+    m_Left: 153
+    m_Right: 153
+    m_Top: 78
     m_Bottom: 50
   m_ChildAlignment: 4
   m_Spacing: 30

@@ -10,7 +10,7 @@ public class ItemHoldPose3D : MonoBehaviour
     [SerializeField] private Vector3 _localEulerAngles;
 
     [Header("Right hand pose")]
-    //[SerializeField] private bool _useRightHandPose;
+    [SerializeField] private bool _useRightHandPose;
     [SerializeField] private Vector3 _rightLocalPosition;
     [SerializeField] private Vector3 _rightLocalEulerAngles;
 
@@ -24,7 +24,7 @@ public class ItemHoldPose3D : MonoBehaviour
         //_useRightHandPose = !useLeftHand;
 
         // pose derecha
-        if (!useLeftHand)
+        if (!useLeftHand && _useRightHandPose)
             return new Pose(_rightLocalPosition, Quaternion.Euler(_rightLocalEulerAngles));
 
         // pose izquierda, por defecto
