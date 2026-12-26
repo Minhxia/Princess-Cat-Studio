@@ -34,6 +34,9 @@ public class ProjectorPuzzle : MonoBehaviour
     [SerializeField] private UnityEvent _onPlaced = new UnityEvent();   // qué ocurre cuando se coloca el proyector
     [SerializeField] private UnityEvent _onSlideInserted = new UnityEvent(); // qué ocurre cuando se inserta la diapositiva
 
+    [Header("Audio")]
+    [SerializeField] private SoundEmitter3D _projectorSound;
+
     [Header("Tripod clue")]
     [SerializeField] private CluePanelUI _cluePanel;
     [SerializeField] private string _tripodClue = "A projector could fit here."; // pista
@@ -69,7 +72,8 @@ public class ProjectorPuzzle : MonoBehaviour
         }
 
         // se apaga la luz del proyector hasta que se inserte la diapositiva
-        if (_projectorLight != null && _lightBeam != null) {
+        if (_projectorLight != null && _lightBeam != null)
+        {
             _projectorLight.enabled = false;
             _lightBeam.SetActive(false);
         }
@@ -244,6 +248,15 @@ public class ProjectorPuzzle : MonoBehaviour
             _projectorLight.enabled = on;
         if (_lightBeam != null)
             _lightBeam.SetActive(on);
+
+        // se reproduce o detiene el sonido del proyector
+        if (_projectorSound != null)
+        {
+            if (on)
+                _projectorSound.StartLoop();
+            else
+                _projectorSound.StopLoop();
+        }
 
         // se actualiza el mensaje
         _projectorInteractable.SetInteractionPrompt(on ? "[F] Turn off" : "[F] Turn on");

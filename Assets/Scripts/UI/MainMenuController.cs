@@ -13,6 +13,7 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private GameObject _achievementsPanel;
     [SerializeField] private GameObject _creditsPanel;
 
+    #region Unity
     private void Awake()
     {
         // se libera y se muestra el cursor
@@ -30,11 +31,15 @@ public class MainMenuController : MonoBehaviour
             return;
         }
 
-		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Inicio); // Se comunica al AudioManager que se está en el menú de inicio
-
-		ShowMainMenu();
+        ShowMainMenu();
     }
 
+    private void Start()
+    {
+        AudioManager.Music(MusicId.MainMenu);
+    }
+    #endregion
+    
     // Jugar
     public void Play()
     {
@@ -44,9 +49,8 @@ public class MainMenuController : MonoBehaviour
             Debug.LogError("[MainMenuController] La escena del juego no existe o no esta incluida en la lista de escenas de la build.", this);
             return;
         }
-		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.EnJuego); // Se comunica al AudioManager que se ha iniciado la partida
 
-		SceneManager.LoadScene(gameplaySceneName);
+        SceneManager.LoadScene(gameplaySceneName);
     }
 
     // Salir
@@ -67,7 +71,7 @@ public class MainMenuController : MonoBehaviour
         Application.OpenURL(url);
     }
 
-
+    #region Navigation
     // Muestra un panel (uno de los menús) y oculta el resto
     private void ShowPanel(GameObject selectedPanel)
     {
@@ -83,23 +87,9 @@ public class MainMenuController : MonoBehaviour
         _creditsPanel.SetActive(selectedPanel == _creditsPanel);
     }
 
-	#region Navigation Methods
-	// public void ShowMainMenu() => ShowPanel(_mainMenuPanel);
-	public void ShowMainMenu()
-	{
-		AudioManager.Instance?.reproducirSonidoBoton();
-		ShowPanel(_mainMenuPanel);
-		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Inicio);
-	}
-
-	public void ShowSettings() => ShowPanel(_settingsPanel);
+    public void ShowMainMenu() => ShowPanel(_mainMenuPanel);
+    public void ShowSettings() => ShowPanel(_settingsPanel);
     public void ShowAchievements() => ShowPanel(_achievementsPanel);
-
-	// public void ShowCredits() => ShowPanel(_creditsPanel);
-	public void ShowCredits()
-	{
-		ShowPanel(_creditsPanel);
-		AudioManager.Instance?.setEstadoMenu(AudioManager.estadoMenuJuego.Creditos);
-	}
-	#endregion
+    public void ShowCredits() => ShowPanel(_creditsPanel);
+    #endregion
 }
