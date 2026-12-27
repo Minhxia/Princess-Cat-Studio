@@ -637,7 +637,7 @@ PrefabInstance:
     - target: {fileID: 332264005394372630, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1217550400}
+      objectReference: {fileID: 0}
     - target: {fileID: 332264005394372630, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -665,7 +665,7 @@ PrefabInstance:
     - target: {fileID: 678408941795831516, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1217550400}
+      objectReference: {fileID: 0}
     - target: {fileID: 678408941795831516, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -729,7 +729,7 @@ PrefabInstance:
     - target: {fileID: 2293801331490072487, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1217550400}
+      objectReference: {fileID: 0}
     - target: {fileID: 2293801331490072487, guid: 2fd5e9bd80ce1ba48b144629ce488931, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -2499,6 +2499,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemHoldPose3D
   _localPosition: {x: 0.029, y: -0.109, z: -0.099}
   _localEulerAngles: {x: 0, y: -88.764, z: 0}
+  _useRightHandPose: 0
   _rightLocalPosition: {x: 0, y: 0, z: 0}
   _rightLocalEulerAngles: {x: 0, y: 0, z: 0}
 --- !u!114 &73827016
@@ -2514,6 +2515,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 664252877}
@@ -3249,6 +3251,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 104085944}
@@ -4224,6 +4227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 141302785}
@@ -5092,6 +5096,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightController
   _lightSource: {fileID: 2012344558}
   _startsLit: 1
+  _turnOnSound: {fileID: 0}
+  _turnOffSound: {fileID: 0}
 --- !u!114 &174120260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5105,6 +5111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 174120255}
@@ -5437,6 +5444,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 178580080}
@@ -5454,6 +5462,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightController
   _lightSource: {fileID: 1167404540}
   _startsLit: 0
+  _turnOnSound: {fileID: 0}
+  _turnOffSound: {fileID: 0}
 --- !u!54 &178580083
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5517,6 +5527,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemHoldPose3D
   _localPosition: {x: -0.037, y: -0.767, z: 0.062}
   _localEulerAngles: {x: -90, y: 0, z: -18.85}
+  _useRightHandPose: 0
   _rightLocalPosition: {x: 0, y: 0, z: 0}
   _rightLocalEulerAngles: {x: 0, y: 0, z: 0}
 --- !u!1001 &181295066
@@ -6637,6 +6648,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 211966182}
@@ -7501,15 +7513,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundOclusion
   _listener: {fileID: 0}
+  _maxDistanceVolume: 20
+  _clearVolumen: 1
   _occlusionLayer:
     serializedVersion: 2
     m_Bits: 0
-  _clearVolumen: 1
-  _clearCutoff: 22000
   _blockedVolumen: 0.3
-  _blockedCutoff: 1200
   _smoothingSpeed: 5
-  _maxDistanceVolume: 20
+  _checkInterval: 0.15
 --- !u!114 &244458605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7522,10 +7533,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209f64c8750511647afe773756881b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHearing
-  _hearingSensivity: 1
+  _hearingSensitivity: 1
+  _hearingPoint: {fileID: 0}
   _soundObstaclesLayer:
     serializedVersion: 2
     m_Bits: 0
+  _blockedRadiusMultiplier: 0.35
 --- !u!82 &244458606
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8317,6 +8330,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 264771506}
@@ -13550,6 +13564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers: []
 --- !u!114 &354677871
@@ -14021,6 +14036,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers: []
 --- !u!54 &364622316
@@ -15968,6 +15984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 437308747}
@@ -15999,6 +16016,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightController
   _lightSource: {fileID: 1494680460}
   _startsLit: 0
+  _turnOnSound: {fileID: 0}
+  _turnOffSound: {fileID: 0}
 --- !u!114 &437308751
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16013,6 +16032,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemHoldPose3D
   _localPosition: {x: 0, y: 0, z: 0}
   _localEulerAngles: {x: -92.739, y: 18.02, z: 0}
+  _useRightHandPose: 0
   _rightLocalPosition: {x: 0, y: 0, z: 0}
   _rightLocalEulerAngles: {x: 0, y: 0, z: 0}
 --- !u!54 &437308752
@@ -16924,6 +16944,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightController
   _lightSource: {fileID: 1856144725}
   _startsLit: 1
+  _turnOnSound: {fileID: 0}
+  _turnOffSound: {fileID: 0}
 --- !u!114 &470100735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16938,6 +16960,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemHoldPose3D
   _localPosition: {x: 0, y: -0.07, z: 0.09}
   _localEulerAngles: {x: 90, y: 0, z: -5}
+  _useRightHandPose: 0
   _rightLocalPosition: {x: 0, y: 0, z: 0}
   _rightLocalEulerAngles: {x: 0, y: 0, z: 0}
 --- !u!54 &470100736
@@ -17647,6 +17670,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 482168578}
@@ -17664,6 +17688,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightController
   _lightSource: {fileID: 1099844987}
   _startsLit: 1
+  _turnOnSound: {fileID: 0}
+  _turnOffSound: {fileID: 0}
 --- !u!54 &482168582
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -17705,6 +17731,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemHoldPose3D
   _localPosition: {x: -0.04, y: 0, z: 0.07}
   _localEulerAngles: {x: -94.733, y: 37.763, z: -87.694}
+  _useRightHandPose: 0
   _rightLocalPosition: {x: 0.02, y: 0, z: 0.03}
   _rightLocalEulerAngles: {x: -87.5, y: -45.2, z: -87.694}
 --- !u!64 &482168584
@@ -20760,6 +20787,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers: []
 --- !u!114 &523157414
@@ -21469,6 +21497,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 547861851}
@@ -22149,6 +22178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemHoldPose3D
   _localPosition: {x: 0, y: -0.07, z: 0.09}
   _localEulerAngles: {x: 90, y: 0, z: -5}
+  _useRightHandPose: 0
   _rightLocalPosition: {x: 0, y: 0, z: 0}
   _rightLocalEulerAngles: {x: 0, y: 0, z: 0}
 --- !u!114 &559468778
@@ -22165,6 +22195,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightController
   _lightSource: {fileID: 1574011508}
   _startsLit: 1
+  _turnOnSound: {fileID: 0}
+  _turnOffSound: {fileID: 0}
 --- !u!114 &559468779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22192,6 +22224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 559468773}
@@ -24578,6 +24611,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers: []
 --- !u!114 &654740157
@@ -25528,15 +25562,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundOclusion
   _listener: {fileID: 0}
+  _maxDistanceVolume: 20
+  _clearVolumen: 1
   _occlusionLayer:
     serializedVersion: 2
     m_Bits: 0
-  _clearVolumen: 1
-  _clearCutoff: 22000
   _blockedVolumen: 0.3
-  _blockedCutoff: 1200
   _smoothingSpeed: 5
-  _maxDistanceVolume: 20
+  _checkInterval: 0.15
 --- !u!114 &675961968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25549,10 +25582,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209f64c8750511647afe773756881b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHearing
-  _hearingSensivity: 1
+  _hearingSensitivity: 1
+  _hearingPoint: {fileID: 0}
   _soundObstaclesLayer:
     serializedVersion: 2
     m_Bits: 0
+  _blockedRadiusMultiplier: 0.35
 --- !u!82 &675961969
 AudioSource:
   m_ObjectHideFlags: 0
@@ -26155,6 +26190,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 688449761}
@@ -26335,6 +26371,10 @@ MonoBehaviour:
   _leftHandGrip: {fileID: 642560890}
   _rightHandGrip: {fileID: 1610000239}
   _startingItem: {fileID: 178580079}
+  _firstPersonCamera: {fileID: 0}
+  _dropObstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
   _leftItem: {fileID: 0}
   _rightItem: {fileID: 0}
   _armsAnimator: {fileID: 689109960}
@@ -26354,6 +26394,9 @@ MonoBehaviour:
   _pickupRadius: 3.5
   _pickupCenterHeight: 1.52
   _aimTolerance: 0.9
+  _feetPickupPoint: {fileID: 0}
+  _feetPickupRadius: 0.4
+  _feetTolerance: -0.5
   _pickupLayerMask:
     serializedVersion: 2
     m_Bits: 64
@@ -32498,6 +32541,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 0
   _targetRenderers:
   - {fileID: 893745964}
@@ -35550,6 +35594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1006626128}
@@ -41228,15 +41273,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundOclusion
   _listener: {fileID: 0}
+  _maxDistanceVolume: 20
+  _clearVolumen: 1
   _occlusionLayer:
     serializedVersion: 2
     m_Bits: 0
-  _clearVolumen: 1
-  _clearCutoff: 22000
   _blockedVolumen: 0.3
-  _blockedCutoff: 1200
   _smoothingSpeed: 5
-  _maxDistanceVolume: 20
+  _checkInterval: 0.15
 --- !u!114 &1095335023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41249,10 +41293,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209f64c8750511647afe773756881b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHearing
-  _hearingSensivity: 1
+  _hearingSensitivity: 1
+  _hearingPoint: {fileID: 0}
   _soundObstaclesLayer:
     serializedVersion: 2
     m_Bits: 0
+  _blockedRadiusMultiplier: 0.35
 --- !u!82 &1095335024
 AudioSource:
   m_ObjectHideFlags: 0
@@ -42095,6 +42141,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1113788252}
@@ -42163,6 +42210,7 @@ MonoBehaviour:
   _onSlideInserted:
     m_PersistentCalls:
       m_Calls: []
+  _projectorSound: {fileID: 0}
   _cluePanel: {fileID: 659647110}
   _tripodClue: A projector could fit here.
   _clueDuration: 2.5
@@ -42209,6 +42257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1116809219}
@@ -42520,6 +42569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1130639485}
@@ -44497,74 +44547,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 5.108, y: 23.654, z: -1.356}
---- !u!1001 &1217550399
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 37.16902
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 18.21414
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 496806197811462403, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6644317305497073493, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-      propertyPath: m_Name
-      value: AudioManager
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
---- !u!114 &1217550400 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4097006767726361891, guid: 2b6d70a0c11a0fd4da7be7eaf6c7b7ed, type: 3}
-  m_PrefabInstance: {fileID: 1217550399}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b05dc759eba98874683b91ad494b41bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
 --- !u!1001 &1234224350
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46582,15 +46564,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundOclusion
   _listener: {fileID: 0}
+  _maxDistanceVolume: 20
+  _clearVolumen: 1
   _occlusionLayer:
     serializedVersion: 2
     m_Bits: 0
-  _clearVolumen: 1
-  _clearCutoff: 22000
   _blockedVolumen: 0.3
-  _blockedCutoff: 1200
   _smoothingSpeed: 5
-  _maxDistanceVolume: 20
+  _checkInterval: 0.15
 --- !u!114 &1299978293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46603,10 +46584,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209f64c8750511647afe773756881b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHearing
-  _hearingSensivity: 1
+  _hearingSensitivity: 1
+  _hearingPoint: {fileID: 0}
   _soundObstaclesLayer:
     serializedVersion: 2
     m_Bits: 0
+  _blockedRadiusMultiplier: 0.35
 --- !u!82 &1299978294
 AudioSource:
   m_ObjectHideFlags: 0
@@ -48189,6 +48172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers: []
 --- !u!114 &1352073517
@@ -48748,6 +48732,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1382757443}
@@ -49755,6 +49740,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1424249420}
@@ -50680,6 +50666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1471653793}
@@ -53578,6 +53565,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1536619525}
@@ -55744,6 +55732,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1617239691}
@@ -55810,6 +55799,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemHoldPose3D
   _localPosition: {x: 0, y: -0.01, z: 0}
   _localEulerAngles: {x: -74.929, y: 55.259, z: -55.507}
+  _useRightHandPose: 0
   _rightLocalPosition: {x: 0, y: 0, z: 0}
   _rightLocalEulerAngles: {x: 0, y: 0, z: 0}
 --- !u!1 &1617802627
@@ -62806,6 +62796,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1825838189}
@@ -64152,6 +64143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1860989716}
@@ -64544,6 +64536,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemHoldPose3D
   _localPosition: {x: 0, y: -0.3, z: 0}
   _localEulerAngles: {x: 0, y: 0, z: 0}
+  _useRightHandPose: 0
   _rightLocalPosition: {x: 0, y: 0, z: 0}
   _rightLocalEulerAngles: {x: 0, y: 0, z: 0}
 --- !u!114 &1872419243
@@ -64560,6 +64553,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightController
   _lightSource: {fileID: 2126297113}
   _startsLit: 0
+  _turnOnSound: {fileID: 0}
+  _turnOffSound: {fileID: 0}
 --- !u!114 &1872419244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64587,6 +64582,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1872419238}
@@ -67033,6 +67029,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1954742811}
@@ -67099,6 +67096,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemHoldPose3D
   _localPosition: {x: 0, y: -0.01, z: 0}
   _localEulerAngles: {x: -74.929, y: 55.259, z: -55.507}
+  _useRightHandPose: 0
   _rightLocalPosition: {x: 0, y: 0, z: 0}
   _rightLocalEulerAngles: {x: 0, y: 0, z: 0}
 --- !u!1 &1959143453
@@ -69459,6 +69457,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers: []
 --- !u!1 &2046543777
@@ -69563,6 +69562,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 2048267059}
@@ -69580,6 +69580,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemHoldPose3D
   _localPosition: {x: -0.015, y: 0.001, z: 0.035}
   _localEulerAngles: {x: 1.405, y: -218.415, z: 90.056}
+  _useRightHandPose: 0
   _rightLocalPosition: {x: 0, y: 0, z: 0}
   _rightLocalEulerAngles: {x: 0, y: 0, z: 0}
 --- !u!1 &2050580910
@@ -70201,6 +70202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 1
   _targetRenderers:
   - {fileID: 2052322572}
@@ -71138,6 +71140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
+  _maskMaterial: {fileID: 0}
   _smoothNormals: 0
   _targetRenderers:
   - {fileID: 2079067621}
@@ -72561,7 +72564,6 @@ SceneRoots:
   - {fileID: 1352073522}
   - {fileID: 654740162}
   - {fileID: 1621931544}
-  - {fileID: 1217550399}
   - {fileID: 982512725}
   - {fileID: 659647107}
   - {fileID: 695906737}
