@@ -25,9 +25,10 @@ public class StatueMonsterRunner : BehaviourRunner
 	[SerializeField, Min(0.1f)] private float velPersecucion = 5f;
 	[SerializeField, Min(0.05f)] private float tiempoRecalcularRuta = 0.2f;
 	private float tiempoRecalcularRutaActual;
-	[SerializeField, Min(0.1f)] private float distanciaActivacion = 5f;
-	[SerializeField, Min(0.1f)] private float distanciaMaxPersecucion = 22f;
+	[SerializeField, Min(0.1f)] private float distanciaActivacion = 5f;	
 	[SerializeField, Min(0.1f)] private float distanciaEvasion = 12f;
+	[SerializeField, Min(0.1f)] private float distanciaMaxPersecucion = 22f;
+
 
 	[SerializeField] private bool _playerConTaser;
 
@@ -272,4 +273,17 @@ public class StatueMonsterRunner : BehaviourRunner
 	}
 
 	#endregion
+
+
+	private void OnDrawGizmosSelected()
+	{
+		Gizmos.color = Color.yellow;
+		Gizmos.DrawWireSphere(transform.position, distanciaActivacion);
+
+		Gizmos.color = Color.cyan;
+		Gizmos.DrawWireSphere(transform.position, distanciaEvasion);
+
+		Gizmos.color = Color.red;
+		Gizmos.DrawWireSphere(transform.position, distanciaMaxPersecucion);
+	}
 }
