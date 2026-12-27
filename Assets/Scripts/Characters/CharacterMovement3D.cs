@@ -1,228 +1,199 @@
+using BehaviourAPI.Core;
+using BehaviourAPI.Core.Actions;
+using BehaviourAPI.Core.Perceptions;
+using BehaviourAPI.StateMachines;
+using BehaviourAPI.UnityToolkit;
 using UnityEngine;
+using UnityEngine.AI;
 
-[DisallowMultipleComponent]
 
-[RequireComponent(typeof(CharacterController), typeof(PlayerHands))]
 
-// Clase que gestiona el movimiento de un personaje en 3D, incluyendo caminar, correr y 
-// agacharse.
-public class CharacterMovement3D : MonoBehaviour
+[RequireComponent(typeof(NavMeshAgent))]
+
+
+public class StatueMonsterRunner : BehaviourRunner
 {
-    #region Variables
-    [Header("Speeds")]
-    [SerializeField] private float _walkSpeed = 3f;
-    [SerializeField] private float _runSpeed = 6f;
-    [SerializeField] private float _crouchSpeed = 1.5f;
+	#region Variables
+	[Header("References")]
+	[SerializeField] private Transform _player;
 
-    [Header("Force")]
-    //[SerializeField] private float _jumpHeight = 1.5f;
-    [SerializeField] private float _gravity = -9.81f;
+	[Header("Movement & Ranges")]
+	[SerializeField, Min(0.1f)] private float _velPersecucion = 5f;
+	[SerializeField, Min(0.05f)] private float _repathSeconds = 0.2f;
+	[SerializeField, Min(0.1f)] private float _distanciaActivacion = 5f;
+	[SerializeField, Min(0.1f)] private float _distanciaEvasion = 12f;
+	[SerializeField, Min(0.1f)] private float _distanciaMaxPersecucion = 22f;
+	[SerializeField, Min(0.05f)] private float _tiempoDesinteres = 3f;
 
-    [Header("Crouch")]
-    [SerializeField] private float _crouchHeight = 1f;
+	[Header("Combat")]
+	[SerializeField] private bool _playerHasTaser;
 
-    private CharacterController _characterController;
-    private PlayerHands _hands;
-    private Vector3 _moveDirection;
-    private Vector3 _standingCenter;
+	private NavMeshAgent _agent;
+	private FSM _fsm;
+	private State _idleDetectState;
+	private State _chaseState;
 
-    private float _standingHeight;
-    private float _verticalVelocity;
+	private float _outOfRangeTimer;
+	private float _nextRepathTime;
+	private bool _playerInContact;
+	private bool _alertedByGuard;
+	#endregion
 
-    private bool _wantsToRun;
-    private bool _wantsToCrouch;
-    //private bool _jumpRequested;
-    private bool _isCrouching;
-    #endregion
+	#region Unity
+	protected override void Awake()
+	{
+		_agent = GetComponent<NavMeshAgent>();
+		base.Awake();
+	}
+	#endregion
 
-    public bool IsCrouching => _isCrouching; // para poder leerla desde PlayerFootSteps
-    public bool IsRunning => _wantsToRun && !_isCrouching;
-    public bool HasMovementInput => _moveDirection.sqrMagnitude > 0f; // para dárselo a ChildCompanion
+	#region FSM
+	protected override BehaviourGraph CreateGraph()
+	{
+		if (_player == null)
+		{
+			Debug.LogError("[StatueMonsterRunner] Asigna Player en el Inspector.", this);
+			return null;
+		}
 
-    #region Unity
-    private void Awake()
-    {
-        _characterController = GetComponent<CharacterController>();
-        _hands = GetComponent<PlayerHands>();
+		_fsm = new FSM();
 
-        _standingHeight = _characterController.height;
-        _standingCenter = _characterController.center;
+		_idleDetectState = _fsm.CreateState("Vigilar", new FunctionalAction(BeginVigilar, TickVigilar, null));
+		_chaseState = _fsm.CreateState("Perseguir", new FunctionalAction(BeginChase, TickChase, null));
 
-        // se controla el valor mínimo de altura al agacharse 
-        // en este caso, la cápsula no puede ser más baja que su diámetro (formado 
-        // por los dos radios de las semiesferas de arriba y de abajo) para
-        // evitar que la altura acabe siendo demasiado baja o negativa,
-        // y/o de problemas el collider
-        // TODO: revisar cuando se incluyan los sprites de los personajes: player y enemies, ya que está pensado para una cápsula
-        _crouchHeight = Mathf.Min(
-            _standingHeight,
-            Mathf.Max(_crouchHeight, _characterController.radius * 2f)
-        );
-    }
+		ConditionPerception jugadorCerca = new ConditionPerception(null, CheckJugadorCerca, null);
+		ConditionPerception jugadorPerdido = new ConditionPerception(null, CheckJugadorPerdido, null);
 
-    private void Update()
-    {
-        // se actualiza el estado de agachado del personaje
-        UpdateCrouch();
+		_fsm.CreateTransition("Vigilar -> Perseguir", _idleDetectState, _chaseState, jugadorCerca);
+		_fsm.CreateTransition("Perseguir -> Vigilar", _chaseState, _idleDetectState, jugadorPerdido);
 
-        // se actualiza la velocidad vertical del personaje (para el salto)
-        UpdateVerticalVelocity();
+		_fsm.SetEntryState(_idleDetectState);
+		return _fsm;
+	}
+	#endregion
 
-        // se determina la velocidad de movimiento del personaje
-        float speed = _isCrouching ? _crouchSpeed // si está agachado, se usa la velocidad de agachado
-            : (_wantsToRun ? _runSpeed : _walkSpeed); // si no está agachado, se usa la velocidad de correr o caminar según corresponda
-        // AHORA los niños influyen también, como Layla
-        if (_hands != null && (_isCrouching || !_wantsToRun))
-        {
-            float multiplier = _hands.CompanionWalkSpeedMultiplier;
-            if (multiplier < 1f)
-            {
-                speed = Mathf.Min(speed, _walkSpeed * multiplier);
-            }
-        }        
-        // se calcula la velocidad final, que combina la velocidad de movimiento 
-        // horizontal con la vertical
-        Vector3 velocity = _moveDirection * speed + Vector3.up * _verticalVelocity;
+	#region State Actions
+	private void BeginVigilar()
+	{
+		_alertedByGuard = false;
+		_outOfRangeTimer = 0f;
 
-        // finalmente, se mueve el personaje según la velocidad final calculada
-        _characterController.Move(velocity * Time.deltaTime);
-    }
-    #endregion
+		if (_agent != null && _agent.isOnNavMesh)
+		{
+			_agent.isStopped = true;
+			_agent.ResetPath();
+		}
+	}
 
-    #region Crouch
-    // Actualiza el estado de agachado del personaje    
-    private void UpdateCrouch()
-    {
-        // si el personaje quiere agacharse y no está ya agachado
-        if (_wantsToCrouch && !_isCrouching)
-        {
-            SetCharacterColliderHeight(_crouchHeight);
-            _isCrouching = true;
-        }
-        // si el personaje quiere levantarse, está agachado y puede levantarse
-        else if (!_wantsToCrouch && _isCrouching && CanStandUp())
-        {
-            SetCharacterColliderHeight(_standingHeight);
-            _isCrouching = false;
-        }
-    }
+	private Status TickVigilar() => Status.Running;
 
-    // Ajusta la altura del collider del CharacterController y su centro 
-    // al agacharse o levantarse
-    private void SetCharacterColliderHeight(float height)
-    {
-        // se actualiza la altura
-        _characterController.height = height;
-        // se actualiza el centro con la nueva altura, manteniendo la posición en X y Z
-        _characterController.center = new Vector3(
-            _standingCenter.x,
-            height / 2f,
-            _standingCenter.z
-        );
-    }
+	private void BeginChase()
+	{
+		_outOfRangeTimer = 0f;
+		_nextRepathTime = 0f;
 
-    // TODO: comprobar si con los sprites de los personajes sigue funcionado bien
-    // Comprueba si el personaje puede levantarse
-    public bool CanStandUp()
-    {
-        // se genera una cápsula imaginaria que representa el espacio que ocuparía 
-        // el personaje si se levantara (es ligeramente más pequeña, de ahí el 0.95)
-        // TODO: revisar si interesa multiplicar por 0.95, ya que la cápsula es un poco más pequeña que la real. Puede dar problemas con obstáculos muy ajustados
-        float radius = _characterController.radius * 0.95f;
+		if (_agent != null && _agent.isOnNavMesh)
+		{
+			_agent.speed = _velPersecucion;
+			_agent.isStopped = false;
+		}
+	}
 
-        // se calcula la posición del centro del personaje en el mundo,
-        // y la posición de los pies
-        Vector3 standingCenterWorld = transform.TransformPoint(_standingCenter);
-        // Y de los pies = Y del centro − media altura
-        Vector3 feetWorld = standingCenterWorld - Vector3.up * (_standingHeight / 2f);
+	private Status TickChase()
+	{
+		if (_player == null || _agent == null || !_agent.isOnNavMesh)
+			return Status.Running;
 
-        // se empieza a comprobar desde la parte alta del personaje agachado, para evitar
-        // que el collider del personaje detecte una colisión con el suelo
-        float lowerHeight = Mathf.Min(
-            _crouchHeight, 
-            _standingHeight - _characterController.radius // altura del centro del extremo redondeado superior de la cápsula
-        );
-        // son los centros de los extremos redondeados de la cápsula, no el borde inferior
-        // y superior de la misma
-        Vector3 lowerPoint = feetWorld + Vector3.up * lowerHeight;
-        Vector3 upperPoint = feetWorld + Vector3.up * (_standingHeight - _characterController.radius);
-       
-        // TODO: revisar si al poner el sprite de los personajes, el collider deja de ser una cápsula
-        Collider[] hits = Physics.OverlapCapsule(
-            lowerPoint, upperPoint, radius,
-            Physics.AllLayers,
-            QueryTriggerInteraction.Ignore
-        );
-        foreach (Collider hit in hits)
-        {
-            // si el collider que se ha detectado no es un hijo del personaje, 
-            // significa que hay un obstáculo que impide levantarse
-            if (!hit.transform.IsChildOf(transform))
-            {
-                Debug.Log("[CharacterMovement3D] No se puede levantar, hay un obstáculo: " + hit.name);
-                return false;
-            }
-        }
-        Debug.Log("[CharacterMovement3D] Se puede levantar, no hay obstáculos");
-        return true;
-    }
-    #endregion
+		if (Time.time >= _nextRepathTime)
+		{
+			_nextRepathTime = Time.time + _repathSeconds;
+			_agent.SetDestination(_player.position);
+		}
 
-    #region Jump
-    // Actualiza la velocidad vertical del personaje (para el salto),
-    // no lo mueve como tal
-    private void UpdateVerticalVelocity()
-    {
-        // se compruea si el personaje ha tocado el suelo en su último movimiento
-        bool isGrounded = _characterController.isGrounded;
+		return Status.Running;
+	}
+	#endregion
 
-        // si el personaje está en el suelo y la velocidad es negativa (hacia abajo)
-        if(isGrounded && _verticalVelocity < 0f)
-        {
-            // el personaje estaba cayendo y acaba de tocar el suelo, por lo que se sustituye
-            // la velocidad vertical (que puede ser grande, -12) por un valor negativo 
-            // pequeño para que el personaje se mantenga en el suelo (no lo atraviese o rebote)
-            _verticalVelocity = -2f;
-        }
+	#region Perceptions & Push API
+	public void AlertaGuardia()
+	{
+		_alertedByGuard = true;
+		if (_fsm != null && _fsm.CurrentState == _idleDetectState)
+			_fsm.ChangeState(_chaseState);
+	}
 
-        // si el personaje ha solicitado un salto, está en el suelo y no está agachado
-        /*if(_jumpRequested && isGrounded && !_isCrouching)
-        {
-            // se calcula la velocidad vertical necesaria para alcanzar la altura de salto
-            _verticalVelocity = Mathf.Sqrt(_jumpHeight * -2f * _gravity);
-        }*/
-        
-        //_jumpRequested = false; // no hay doble salto
+	public void SetPlayerTaser(bool hasTaser) => _playerHasTaser = hasTaser;
 
-        // se aplica la gravedad a la velocidad vertical
-        _verticalVelocity += _gravity * Time.deltaTime;
-    }
-    #endregion
+	public bool CheckJugadorCerca()
+	{
+		if (_alertedByGuard)
+			return true;
 
-    #region Others
-    // Establece la dirección de movimiento del personaje
-    public void SetMoveDirection(Vector3 direction)
-    {
-        direction.y = 0f; // no interesa la velocidad vertical, porque se calcula aparte
-        _moveDirection = Vector3.ClampMagnitude(direction, 1f); // se normaliza
-    }
+		if (_player == null)
+			return false;
 
-    // Establece si el personaje quiere correr
-    public void SetRunning(bool running)
-    {
-        _wantsToRun = running;
-    }
+		Vector3 diff = _player.position - transform.position;
+		diff.y = 0f;
+		return diff.sqrMagnitude <= _distanciaActivacion * _distanciaActivacion;
+	}
 
-    // Establece si el personaje quiere agacharse
-    public void SetCrouching(bool crouching)
-    {
-        _wantsToCrouch = crouching;
-    }
+	public bool CheckJugadorLejos()
+	{
+		if (_player == null)
+			return false;
 
-    // Indica si el personaje quiere saltar
-    /*public void RequestJump()
-    {
-        _jumpRequested = true;
-    }*/
-    #endregion
+		Vector3 diff = _player.position - transform.position;
+		diff.y = 0f;
+		return diff.sqrMagnitude >= _distanciaEvasion * _distanciaEvasion;
+	}
+
+	public bool CheckJugadorPerdido()
+	{
+		if (_player == null)
+			return true;
+
+		Vector3 diff = _player.position - transform.position;
+		diff.y = 0f;
+
+		if (diff.sqrMagnitude > _distanciaMaxPersecucion * _distanciaMaxPersecucion)
+		{
+			_outOfRangeTimer += Time.deltaTime;
+			return _outOfRangeTimer >= _tiempoDesinteres;
+		}
+
+		_outOfRangeTimer = 0f;
+		return false;
+	}
+
+	public bool CheckJugadorTaser() => _playerHasTaser && _playerInContact;
+
+	public bool CheckJugadorAtrapado() => !_playerHasTaser && _playerInContact;
+	#endregion
+
+	#region Triggers & Gizmos
+	private void OnTriggerEnter(Collider other) => UpdateContact(other, true);
+	private void OnTriggerStay(Collider other) => UpdateContact(other, true);
+	private void OnTriggerExit(Collider other) => UpdateContact(other, false);
+
+	private void UpdateContact(Collider other, bool entered)
+	{
+		if (_player == null)
+			return;
+
+		if (other.transform == _player || other.transform.IsChildOf(_player))
+			_playerInContact = entered;
+	}
+
+	private void OnDrawGizmosSelected()
+	{
+		Gizmos.color = Color.yellow;
+		Gizmos.DrawWireSphere(transform.position, _distanciaActivacion);
+
+		Gizmos.color = Color.cyan;
+		Gizmos.DrawWireSphere(transform.position, _distanciaEvasion);
+
+		Gizmos.color = Color.red;
+		Gizmos.DrawWireSphere(transform.position, _distanciaMaxPersecucion);
+	}
+	#endregion
 }
