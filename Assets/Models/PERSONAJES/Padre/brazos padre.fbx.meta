@@ -322,11 +322,11 @@ ModelImporter:
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
-      name: Armature|coger_ambas
+      name: Armature|soltar_ambas
       takeName: Armature|coger_ambas
       internalID: 2215797839424107116
-      firstFrame: 0
-      lastFrame: 24
+      firstFrame: 24
+      lastFrame: 46
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 [DisallowMultipleComponent]
 
@@ -37,7 +38,12 @@ public class FirstPersonCameraController : MonoBehaviour
     private bool _waitingForCaptureClickRelease = true;
     private bool _isPaused;
 
+    private Coroutine _focusRoutine;
+
     public bool CanUseHandObjects { get; private set; }
+
+    // indica si la cámara está orientándose automáticamente
+    public bool IsFocusing => _focusRoutine != null;
     #endregion
 
     #region Unity
@@ -68,7 +74,15 @@ public class FirstPersonCameraController : MonoBehaviour
     private void Update()
     {
         // si el menú de pausa está abierto, sale
-        if (_isPaused) return;
+        if (_isPaused)
+            return;
+
+        // mientras la cámara se orienta automáticamente, se ignora la entrada del ratón
+        if (IsFocusing)
+        {
+            CanUseHandObjects = false;
+            return;
+        }
 
         Mouse mouse = Mouse.current;
         // en caso de que no haya un ratón conectado, se desactiva usar objetos con las manos
@@ -136,11 +150,17 @@ public class FirstPersonCameraController : MonoBehaviour
 
     private void OnDisable()
     {
+        if (_focusRoutine != null)
+        {
+            StopCoroutine(_focusRoutine);
+            _focusRoutine = null;
+        }
+
         UnlockCursor();
     }
     #endregion
 
-    #region Other
+    #region Cursor
     // Cursor bloqueado: el cursor se oculta y al mover el ratón se gira la cámara.
     // Cursor desbloqueado/liberado: el cursor se muestra y se puede hacer click en los menús.
 
@@ -167,7 +187,75 @@ public class FirstPersonCameraController : MonoBehaviour
 
         Debug.Log("[FirstPersonCameraController] Cursor desbloqueado y visible. Se puede usar objetos con las manos? " + CanUseHandObjects);
     }
+    #endregion
 
+    #region Focus
+    // Intenta orientar la cámara automáticamente hacia un objetivo
+    public bool TryFocusOn(Transform target, float turnDuration, float holdDuration)
+    {
+        if (!isActiveAndEnabled || _isPaused || IsFocusing || target == null || _firstPersonCamera == null
+                || Time.timeScale <= 0f)
+            return false;
+
+        CanUseHandObjects = false;
+
+        _focusRoutine = StartCoroutine(FocusOn(target, Mathf.Max(0.01f, turnDuration), Mathf.Max(0f, holdDuration)));
+
+        return true;
+    }
+
+    // Orienta la cámara hacia el objetivo
+    private IEnumerator FocusOn(Transform target, float turnDuration, float holdDuration)
+    {
+        Quaternion startYaw = transform.rotation;   // rotación horizontal inicial
+        float startPitch = _verticalAngle;          // inclinación vertical inicial
+
+        float elapsed = 0f; // contador
+        while (target != null && elapsed < turnDuration + holdDuration)
+        {
+            // si se pausa el juego, se detiene la secuencia
+            if (_isPaused || Time.timeScale <= 0f)
+            {
+                yield return null;
+                continue;
+            }
+
+            elapsed += Time.deltaTime;
+
+            // se actualiza el progreso del giro
+            float progress = Mathf.Clamp01(elapsed / turnDuration);
+            progress = Mathf.SmoothStep(0f, 1f, progress);
+
+            // primero se calcula dirección desde la cámara hacia el objetivo
+            Vector3 direction = target.position - _firstPersonCamera.position;
+            // y la dirección horizontal final
+            Vector3 horizontalDirection = new Vector3(direction.x, 0f, direction.z);
+
+            Quaternion targetYaw = transform.rotation;
+            // si existe una dirección horizontal válida, se calcula la rotación
+            if (horizontalDirection.sqrMagnitude > 0.0001f)
+            {
+                targetYaw = Quaternion.LookRotation(horizontalDirection, Vector3.up);
+            }
+
+            // después se calcula la inclinación vertical final
+            float targetPitch = -Mathf.Atan2(direction.y, horizontalDirection.magnitude) * Mathf.Rad2Deg;
+            targetPitch = Mathf.Clamp(targetPitch, -_maxLookUpAngle, _maxLookUpAngle);
+
+            // finalmente, se gira y se inclina verticalmente la cámara
+            transform.rotation = Quaternion.Slerp(startYaw, targetYaw, progress);
+            _verticalAngle = Mathf.Lerp(startPitch, targetPitch, progress);
+            _firstPersonCamera.localRotation = Quaternion.Euler(_verticalAngle, 0f, 0f);
+
+            yield return null;
+        }
+
+        // se le devuelve el control de la cámara al jugador
+        _focusRoutine = null;
+    }
+    #endregion
+
+    #region Auxiliar
     // Libera o captura el ratón en función de si la partida está pausada
     public void SetPaused(bool paused)
     {

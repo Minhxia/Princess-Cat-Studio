@@ -79,7 +79,7 @@ public class PlayerItemInteraction : MonoBehaviour
         }
 
         SetHighlightedOutline(nextOutline);
-        UpdateInteractionPromptText(hasTarget, interactable);
+        UpdateInteractionPromptText(hasTarget, interactable, pickupable);
     }
 
     // Apaga el contorno al desactivarse el componente
@@ -112,7 +112,8 @@ public class PlayerItemInteraction : MonoBehaviour
     }
 
     // Muestra u oculta el aviso de recogida o interacción
-    private void UpdateInteractionPromptText(bool visible, InteractableItem interactable)
+    private void UpdateInteractionPromptText(bool visible, InteractableItem interactable,
+        GameObject pickupable = null)
     {
         if (_pickupPromptPanel == null || _pickupPromptText == null) return;
 
@@ -128,7 +129,21 @@ public class PlayerItemInteraction : MonoBehaviour
             {
                 // se muestra el mensaje correspondiente al jugador, del niño o del objeto
                 ChildCompanion child = interactable.GetComponent<ChildCompanion>();
-                message = child != null ? child.HandPrompt : interactable.InteractionPrompt;
+                if (child != null && _hands.IsHoldingTwoHandedItem)
+                    message = "Put the item down first";
+                else
+                    message = child != null ? child.HandPrompt : interactable.InteractionPrompt;
+            }
+            // YA TRANSPORTA UN OBJETO CON AMBAS MANOS
+            else if (_hands.IsHoldingTwoHandedItem)
+            {
+                message = "Put the item down first";
+            }
+            // OBJETO QUE REQUIERE AMBAS MANOS
+            else if (PlayerHands.RequiresBothHands(pickupable))
+            {
+                message = _hands.BothHandsFree ? "[F] Pick up\n<size=75%>Requires both hands</size>"
+                    : "Free both hands first";
             }
             // RECOGIBLE
             // no se puede recoger un objeto si el jugador lleva un niño en cada mano
@@ -501,27 +516,40 @@ public class PlayerItemInteraction : MonoBehaviour
     #endregion
 
     #region Drop
+    // Intenta soltar un objeto
+    private void TryDrop(bool useLeftHand)
+    {
+        if (_hands == null)
+            return;
+
+        bool dropped = useLeftHand ? _hands.TryDropLeft() : _hands.TryDropRight();
+
+        // si no lo ha podido soltar y es un objeto grande, se muestra un mensaje para evitar
+        // que parezca un bug
+        if (!dropped && _hands.IsHoldingTwoHandedItem)
+        {
+            if (_cluePanel != null)
+            {
+                _cluePanel.ShowTemporaryClue("Can't drop it here. Try another position.",
+                                                1.5f);
+            }
+        }
+    }
     // Intenta soltar el objeto de la mano izquierda
     public void TryDropLeft()
     {
-        if (_hands != null)
-        {
-            _hands.TryDropLeft();
-        }
+        TryDrop(true);
     }
 
     // Intenta soltar el objeto de la mano derecha
     public void TryDropRight()
     {
-        if (_hands != null)
-        {
-            _hands.TryDropRight();
-        }
+        TryDrop(false);
     }
     #endregion
 
     #region Debug
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     // Debug visual de la zona de recogida + mirada del jugador
     private void OnDrawGizmosSelected()
     {
@@ -561,6 +589,6 @@ public class PlayerItemInteraction : MonoBehaviour
                 _feetPickupRadius);
         }
     }
-    #endif
+#endif
     #endregion
 }

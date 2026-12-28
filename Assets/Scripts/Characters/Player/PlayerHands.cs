@@ -10,6 +10,7 @@ public class PlayerHands : MonoBehaviour
     [Header("Hand grips")]
     [SerializeField] private Transform _leftHandGrip;
     [SerializeField] private Transform _rightHandGrip;
+    [SerializeField] private Transform _twoHandGrip;
 
     // para poder comenzar con un objeto equipado desde el inicio (en principio, el mechero)
     [Header("Starting item")]
@@ -18,17 +19,16 @@ public class PlayerHands : MonoBehaviour
     [Header("Drop settings")]
     [SerializeField] private Transform _firstPersonCamera;  // desde dónde se suelta el objeto
     [SerializeField] private LayerMask _dropObstacleMask;   // capas de las paredes, suelo, muebles, etc.
-
-    // este campo no hay que rellenarlo en el Inspector, es solo info para debug
-    [Header("Held items (runtime, do not fill)")]
-    [SerializeField] private GameObject _leftItem;
-    [SerializeField] private GameObject _rightItem;
+    [SerializeField] private LayerMask _dropPlayerMask;
 
     [Header("Animation")]
     [SerializeField] private PlayerArmsAnimator _armsAnimator;
 
+    private GameObject _leftItem;
+    private GameObject _rightItem;
     private GameObject _leftUsedItem;
     private GameObject _rightUsedItem;
+
     private float _dropCheckRadius = 0.15f; // radio de seguridad para soltar el objeto (por defecto)
 
     private ChildCompanion _leftChild;
@@ -39,6 +39,14 @@ public class PlayerHands : MonoBehaviour
     // OBJETOS
     public GameObject LeftItem => _leftItem;
     public GameObject RightItem => _rightItem;
+
+    // OBJETOS QUE REQUIEREN AMBAS MANOS
+    public static bool RequiresBothHands(GameObject item)
+    {
+        return item != null && item.GetComponent<TwoHandedItem>() != null;
+    }
+    public bool IsHoldingTwoHandedItem => RequiresBothHands(_leftItem);
+    public GameObject HeldTwoHandedItem => IsHoldingTwoHandedItem ? _leftItem : null;
 
     // NIÑOS
     public bool LeftHandHasChild => _leftChild != null;
@@ -63,8 +71,11 @@ public class PlayerHands : MonoBehaviour
 
     // MANOS LIBRES
     private bool IsLeftHandFree => _leftItem == null && !LeftHandHasChild;
-    private bool IsRightHandFree => _rightItem == null && !RightHandHasChild;
+    // AHORA se considera que la mano derecha no está libre si el jugador lleva un objeto que
+    // tiene que llevar con las dos manos
+    private bool IsRightHandFree => _rightItem == null && !RightHandHasChild && !IsHoldingTwoHandedItem;
     public bool HasFreeHand => IsLeftHandFree || IsRightHandFree;
+    public bool BothHandsFree => IsLeftHandFree && IsRightHandFree;
     public bool BothHandsHaveChildren => LeftHandHasChild && RightHandHasChild;
     public bool PickupUsesLeftHand => IsLeftHandFree || RightHandHasChild;
     #endregion
@@ -96,37 +107,55 @@ public class PlayerHands : MonoBehaviour
     #endregion
 
     #region Hold
-    // Intenta sostener en una mano un objeto o la mano de un niño al alcance del jugador
+    // Intenta sostener en una mano un objeto o la mano de un niño al alcance del jugador,
+    // o llevar un objeto en las dos manos
     public bool TryHold(GameObject item)
     {
-        // si no se recibe ningún objeto o ese objeto ya está en una de las manos
-        if (item == null || item == _leftItem || item == _rightItem) return false;
+        // si no se recibe ningún objeto o ese objeto ya está en una de las manos, sale
+        if (item == null || item == _leftItem || item == _rightItem)
+            return false;
 
-        // ya tiene las manos ocupadas por dos niños (los niños NO se sueltan automáticamente)
-        if (BothHandsHaveChildren)
+        // ya tiene las dos manos ocupadas por dos niños (los niños NO se sueltan automáticamente)
+        // o por un objeto, sale
+        if (BothHandsHaveChildren || IsHoldingTwoHandedItem)
+            return false;
+
+        // se comprueba si el objeto requiere ambas manos
+        bool requiresBothHands = RequiresBothHands(item);
+        // si es así las dos deben estar libres, si no sale
+        if (requiresBothHands && !BothHandsFree)
             return false;
 
         // la mano izquierda tiene prioridad, siempre que esté libre, se usará
         // (aunque la derecha también esté libre)
-        bool useLeftHand = PickupUsesLeftHand;
+        bool useLeftHand = requiresBothHands || PickupUsesLeftHand;
 
         // en caso de que ambas manos estén ocupadas
         //if (!useLeftHand && _rightItem != null) return false;
         // AHORA se permite coger otro objeto aunque estén las dos manos ocupadas!
 
         // se elige el punto de agarre
-        Transform grip = useLeftHand ? _leftHandGrip : _rightHandGrip;
+        Transform grip;
+        // dos manos
+        if (requiresBothHands)
+            grip = _twoHandGrip;
+        // una sola mano, izda o dcha
+        else
+            grip = useLeftHand ? _leftHandGrip : _rightHandGrip;
+
         if (grip == null)
         {
             Debug.LogWarning("[PlayerHands] Falta asignar un punto de agarre.", this);
             return false;
         }
+
         Rigidbody body = item.GetComponent<Rigidbody>();
         if (body == null)
         {
             Debug.LogWarning("[PlayerHands] El objeto necesita un Rigidbody: " + item.name, item);
             return false;
         }
+
         Collider[] colliders = item.GetComponentsInChildren<Collider>();
         if (colliders.Length == 0)
         {
@@ -177,9 +206,12 @@ public class PlayerHands : MonoBehaviour
 
         // animación de los brazos/manos
         if (_armsAnimator != null)
-            _armsAnimator.PlayPickup(useLeftHand);
-
-        //AudioManager.Instance?.reproducirCogerObjeto();
+        {
+            if (requiresBothHands)
+                _armsAnimator.PlayPickupBoth();
+            else
+                _armsAnimator.PlayPickup(useLeftHand);
+        }
 
         return true;
     }
@@ -231,6 +263,10 @@ public class PlayerHands : MonoBehaviour
     // Intenta soltar el objeto o un niño de la mano izquierda
     public bool TryDropLeft()
     {
+        // si lleva un objeto que ocupa las dos manos
+        if (IsHoldingTwoHandedItem)
+            return TryDropTwoHandedItem();
+
         bool dropped;
 
         // niño de la mano izda
@@ -253,6 +289,10 @@ public class PlayerHands : MonoBehaviour
     // Intenta soltar el objeto o un niño de la mano derecha
     public bool TryDropRight()
     {
+        // si lleva un objeto que ocupa las dos manos
+        if (IsHoldingTwoHandedItem)
+            return TryDropTwoHandedItem();
+
         bool dropped;
 
         // niño de la mano dcha
@@ -272,11 +312,33 @@ public class PlayerHands : MonoBehaviour
         return dropped;
     }
 
+    // Intenta soltar un objeto que lleva con ambas manos
+    private bool TryDropTwoHandedItem()
+    {
+        if (!IsHoldingTwoHandedItem)
+            return false;
+
+        if (!TryDrop(ref _leftItem))
+            return false;
+
+        // animación de ambas manos
+        if (_armsAnimator != null)
+        {
+            _armsAnimator.PlayDropBoth();
+        }
+
+        return true;
+    }
+
     // Comprueba si hay espacio suficiente para soltar el objeto
     private bool CanDropItem(GameObject heldItem)
     {
         // si no hay ningún objeto, sale
         if (heldItem == null)
+            return false;
+
+        // si es un objeto grande, se realiza otra comprobación
+        if (RequiresBothHands(heldItem) && !CanDropLargeItem(heldItem))
             return false;
 
         Vector3 origin = _firstPersonCamera.position;   // posición de la cámara
@@ -287,7 +349,7 @@ public class PlayerHands : MonoBehaviour
         float distance = direction.magnitude;   // distancia entre la cámara y el objeto
 
         // primero se comprueba si el objeto ya está dentro de un obstáculo (pared, mueble)
-        if (Physics.CheckSphere(target, _dropCheckRadius, _dropObstacleMask, QueryTriggerInteraction.Ignore))
+        if (Physics.CheckSphere(target, radius, _dropObstacleMask, QueryTriggerInteraction.Ignore))
         {
             //Debug.Log("[PlayerHands] Puede soltar el objeto? " + false);
             return false;
@@ -303,9 +365,9 @@ public class PlayerHands : MonoBehaviour
         // por ejemplo, y esa pared queda entre la cámara y el objeto
         bool blocked = Physics.SphereCast(
             origin,
-            _dropCheckRadius,   // radio de la esfera para hacer la comprobación
+            radius,     // radio de la esfera para hacer la comprobación
             direction,
-            out _,  // no interesa esta información
+            out _,      // no interesa esta información
             distance,
             _dropObstacleMask,
             QueryTriggerInteraction.Ignore
@@ -315,6 +377,16 @@ public class PlayerHands : MonoBehaviour
         // NO se puede soltar
         //Debug.Log("[PlayerHands] Puede soltar el objeto? " + !blocked);
         return !blocked;
+    }
+
+    // Comprueba si hay espacio suficiente para soltar un objeto grande
+    private bool CanDropLargeItem(GameObject heldItem)
+    {
+        // se combinan las dos capas en una sola
+        int obstacleMask = _dropObstacleMask | _dropPlayerMask;
+
+        return CanFitLargeItemAt(heldItem, heldItem.transform.position, heldItem.transform.rotation,
+                                    obstacleMask);
     }
 
     // Obtiene el radio de seguridad y el centro del objeto que se usa para comprobar si se
@@ -351,6 +423,7 @@ public class PlayerHands : MonoBehaviour
 
         bool isLeftItem = item == _leftItem;
         bool isRightItem = item == _rightItem;
+        bool isTwoHanded = isLeftItem && IsHoldingTwoHandedItem;
 
         // si no es ninguno de los objetos sostenidos
         if (!isLeftItem && !isRightItem)
@@ -385,7 +458,99 @@ public class PlayerHands : MonoBehaviour
         item.transform.SetParent(destination, true);
         item.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
 
+        // animación de soltar con una mano o con ambas
+        if (_armsAnimator != null)
+        {
+            if (isTwoHanded)
+                _armsAnimator.PlayDropBoth();
+            else
+                _armsAnimator.PlayDrop(isLeftItem);
+        }
+
         return true;
+    }
+
+    // Intenta obtener el volumen local de un collider (se tienen en cuenta sólo boxcollider
+    // y meshcollider porque son los que hay en el escenario)
+    private bool TryGetColliderLocalBounds(Collider collider, out Bounds bounds)
+    {
+        // en caso de ser un boxcollider se puede obtener directamente su centro y su tamaño
+        if (collider is BoxCollider box)
+        {
+            bounds = new Bounds(box.center, box.size);
+            return true;
+        }
+        // en cambio, si es un meshcollider se obtiene una caja que lo engloba
+        if (collider is MeshCollider mesh && mesh.sharedMesh != null)
+        {
+            bounds = mesh.sharedMesh.bounds;    // caja
+            return true;
+        }
+
+        bounds = default;
+        return false;
+    }
+
+    // Comprueba si hay espacio suficiente donde se quiere colocar un objeto grande
+    private bool CanFitLargeItemAt(GameObject heldItem, Vector3 targetPosition, Quaternion targetRotation,
+                                        int obstacleMask, float safetyMargin = 0f)
+    {
+        Collider[] colliders = heldItem.GetComponentsInChildren<Collider>();
+
+        // se calcula la diferencia entre la rotación actual y la final
+        Quaternion deltaRotation = targetRotation * Quaternion.Inverse(heldItem.transform.rotation);
+
+        bool hasSolidCollider = false; // indica si se encuentra al menos un collider válido
+        // se recorren los colliders
+        foreach (Collider collider in colliders)
+        {
+            if (collider.isTrigger)
+                continue;
+
+            // se obtienen las dimensiones del collider
+            if (!TryGetColliderLocalBounds(collider, out Bounds bounds))
+                return false;
+
+            hasSolidCollider = true;
+
+            // primero se calcula el centro actual del collider en coordenadas globales
+            Vector3 currentCenter = collider.transform.TransformPoint(bounds.center);
+            // y dónde estará ese centro después de colocar el objeto
+            Vector3 center = targetPosition + deltaRotation * (currentCenter - heldItem.transform.position);
+
+            // luego se calcula la rotación que tendrá el collider
+            Quaternion rotation = deltaRotation * collider.transform.rotation;
+
+            // y las dimensiones del collider
+            Vector3 scale = collider.transform.lossyScale;  // escala global
+            scale = new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.y), Mathf.Abs(scale.z));
+            // se dividen esas dimensiones por la mitad
+            Vector3 halfExtents = Vector3.Scale(bounds.size * 0.5f, scale);
+            halfExtents += Vector3.one * safetyMargin;
+
+            // se comprueba el espacio que ocuparía el collider y si hay solapamientos
+            if (Physics.CheckBox(
+                center,
+                halfExtents,
+                rotation,
+                obstacleMask,
+                QueryTriggerInteraction.Ignore))
+            {
+                return false;
+            }
+        }
+        
+        return hasSolidCollider;
+    }
+
+    // Comprueba si el jugador ocupa el espacio donde se va a colocar el objeto (para evitar que
+    // salga volando)
+    public bool CanPlaceLargeItemAt(GameObject heldItem, Transform destination)
+    {
+        if (heldItem == null || destination == null)
+            return false;
+
+        return CanFitLargeItemAt(heldItem, destination.position, destination.rotation, _dropPlayerMask, 0.3f);
     }
     #endregion
 
@@ -482,7 +647,8 @@ public class PlayerHands : MonoBehaviour
     public bool TryReserveChildHand(ChildCompanion child)
     {
         // se comprueba si ya lleva al niño dado de la mano o lleva a un niño de cada mano (dos a la vez)
-        if (!isActiveAndEnabled || child == null || IsAccompanying(child) || BothHandsHaveChildren)
+        if (!isActiveAndEnabled || child == null || IsAccompanying(child)
+                || BothHandsHaveChildren || IsHoldingTwoHandedItem)
             return false;
 
         // se comprueban las manos
@@ -538,8 +704,8 @@ public class PlayerHands : MonoBehaviour
     {
         if (heldItem == null || _firstPersonCamera == null)
             return;
-        
-         GetDropCheckRadius(heldItem, out Vector3 center, out float radius);
+
+        GetDropCheckRadius(heldItem, out Vector3 center, out float radius);
 
         // se comprueba si se puede soltar el objeto
         bool canDrop = CanDropItem(heldItem);

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using UnityEngine.Events;
 
 [DisallowMultipleComponent]
 
@@ -17,6 +18,7 @@ public class CleoPainting : MonoBehaviour
     [Header("Message")]
     [SerializeField] private string _message = "CLEO: Daddy...?";
     [SerializeField, Min(0.1f)] private float _messageDuration = 2f;
+    [SerializeField] private UnityEvent _onDialogue = new UnityEvent();
 
     [Header("Exit")]
     [SerializeField, Min(0.01f)] private float _navMeshSampleDistance = 0.35f;
@@ -90,6 +92,10 @@ public class CleoPainting : MonoBehaviour
 
         // a partir de aquí, Cleo comienza a salir de su escondite
         _started = true;
+
+        // se reproduce la voz de Cleo
+        _onDialogue?.Invoke();
+        
         _paintingInteraction.SetInteractionEnabled(false);
 
         if (_paintingInteraction.InteractionOutline != null)

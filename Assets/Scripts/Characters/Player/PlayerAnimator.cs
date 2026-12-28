@@ -23,6 +23,7 @@ public class PlayerArmsAnimator : MonoBehaviour
     [Header("Drop")]
     [SerializeField] private string _dropLeftParameter = "SoltarIzquierda";
     [SerializeField] private string _dropRightParameter = "SoltarDerecha";
+    [SerializeField] private string _dropBothParameter = "SoltarAmbas";
 
     private CharacterController _characterController;
     private CharacterMovement3D _movement;
@@ -114,6 +115,16 @@ public class PlayerArmsAnimator : MonoBehaviour
             _animator.SetTrigger(_dropRightParameter);
     }
 
+    // Ejecuta la animación de soltar algo con ambas manos
+    public void PlayDropBoth()
+    {
+        if (_animator == null || !isActiveAndEnabled || Time.timeScale <= 0f)
+            return;
+
+        ResetHandActionTriggers();
+        _animator.SetTrigger(_dropBothParameter);
+    }
+
     // Reseteo de los triggers de las animaciones
     private void ResetHandActionTriggers()
     {
@@ -122,6 +133,7 @@ public class PlayerArmsAnimator : MonoBehaviour
         _animator.ResetTrigger(_pickBothParameter);
         _animator.ResetTrigger(_dropLeftParameter);
         _animator.ResetTrigger(_dropRightParameter);
+        _animator.ResetTrigger(_dropBothParameter);
     }
     #endregion
 }

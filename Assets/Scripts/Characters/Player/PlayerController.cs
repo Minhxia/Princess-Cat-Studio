@@ -48,10 +48,17 @@ public class PlayerController : MonoBehaviour
     {
         UpdateHandUse();
 
+        // se bloquea el movimiento durante el giro automático de la cámara
+        if (_firstPersonCameraController.IsFocusing)
+        {
+            _characterMovement.SetMoveDirection(Vector3.zero);
+            _characterMovement.SetRunning(false);
+            return;
+        }
+
         // se obtiene el teclado actual
         Keyboard keyboard = Keyboard.current;
-
-        // TODO: revisar más adelante si se quiere permitir el uso de gamepads o cambiar los controles
+        
         // si no hay un teclado, se detiene el movimiento del jugador
         if (keyboard == null)
         {
@@ -100,7 +107,7 @@ public class PlayerController : MonoBehaviour
         // se actualiza la estamina del jugador y se indica si está corriendo
         // Layla no permite que el jugador corra
         bool canRun = moveDirection.sqrMagnitude > 0f && !_crouchToggled
-                        && !_hands.CompanionBlocksRunning; 
+                        && !_hands.CompanionBlocksRunning;
         bool isRunning = _stamina.UpdateStamina(IsPressed(keyboard, _runKey), canRun);
         _characterMovement.SetRunning(isRunning);
         //Debug.Log("[PlayerController] Está corriendo: " + isRunning + ", puede correr? " + canRun + ", estamina fill: " + _stamina.FillAmount.ToString("F2"));
@@ -148,7 +155,7 @@ public class PlayerController : MonoBehaviour
     {
         Mouse mouse = Mouse.current;
         // se comprueba si se pueden usar objetos
-        bool canUse = mouse != null && _hands != null 
+        bool canUse = mouse != null && _hands != null
             && _firstPersonCameraController != null
             && _firstPersonCameraController.isActiveAndEnabled
             && _firstPersonCameraController.CanUseHandObjects
@@ -172,13 +179,14 @@ public class PlayerController : MonoBehaviour
         }
 
         // uso del objeto con los clicks (se pueden usar los dos objetos a la vez)
-        if (mouse.leftButton.wasPressedThisFrame) {
+        if (mouse.leftButton.wasPressedThisFrame)
+        {
             Debug.Log("[PlayerController] Pulsación del click izquierdo.");
             _hands.BeginUseLeft();
         }
-        if (mouse.leftButton.wasReleasedThisFrame)  _hands.EndUseLeft();
+        if (mouse.leftButton.wasReleasedThisFrame) _hands.EndUseLeft();
 
-        if (mouse.rightButton.wasPressedThisFrame)  _hands.BeginUseRight();
+        if (mouse.rightButton.wasPressedThisFrame) _hands.BeginUseRight();
         if (mouse.rightButton.wasReleasedThisFrame) _hands.EndUseRight();
     }
 

@@ -4,7 +4,7 @@ using System.Collections;
 
 [DisallowMultipleComponent]
 
-// Clase que gestiona la colocación del proyector en el trípode, y después, de la diapositiva
+// Clase que gestiona la colocación del proyector en el trípode y después, de la diapositiva
 // en el proyector.
 public class ProjectorPuzzle : MonoBehaviour
 {
@@ -144,7 +144,7 @@ public class ProjectorPuzzle : MonoBehaviour
         if (_glow != null)
             _glow.SetActive(false);
 
-        // al "transferir" el proyector al trípode, se desactivan sus colliders
+        // al transferir el proyector al trípode, se desactivan sus colliders
         // por ello, se habilita uno de ellos para que se puede interactuar con
         // el proyector
         _projectorInteractionCollider.gameObject.layer = _interactionLayer;
