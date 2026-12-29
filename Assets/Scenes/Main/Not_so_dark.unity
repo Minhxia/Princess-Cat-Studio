@@ -28976,7 +28976,8 @@ MonoBehaviour:
   cameraShake: {fileID: 426703658}
   glitchController: {fileID: 645301255}
   duracionEfectos: 2
-  intensidadSacudida: 0.12
+  intensidadSacudida: 0.3
+  retrasoGlitch: 1.5
   scriptsMovimiento:
   - {fileID: 689109954}
   - {fileID: 689109953}
@@ -74492,7 +74493,7 @@ MonoBehaviour:
   _playerHands: {fileID: 689109950}
   _gameEndController: {fileID: 695906738}
   _victoryDelaySeconds: 2.5
-  playerDeathSequence: {fileID: 0}
+  playerDeathSequence: {fileID: 689109962}
 --- !u!1001 &1937354130
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -28,4 +28,11 @@ public class CameraShake : MonoBehaviour
         transform.localPosition = posicionInicial;
         transform.localRotation = rotacionInicial;
     }
+
+    [ContextMenu("Test Camera Shake")]
+    private void TestShake()
+    {
+        if (Application.isPlaying)
+            StartCoroutine(Shake(2f, 0.3f));
+    }
 }

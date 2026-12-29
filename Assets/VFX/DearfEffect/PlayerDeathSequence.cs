@@ -11,6 +11,7 @@ public class PlayerDeathSeequence : MonoBehaviour
     [Header("Configuracion")]
     [SerializeField] private float duracionEfectos = 2f;
     [SerializeField] private float intensidadSacudida = 0.12f;
+    [SerializeField, Min(0f)] private float retrasoGlitch = 0.5f;
 
     [Header("Movimiento")]
     [SerializeField] private MonoBehaviour[] scriptsMovimiento;
@@ -31,14 +32,14 @@ public class PlayerDeathSeequence : MonoBehaviour
 
     private IEnumerator SecuenciaMuerte()
     {
-        // Bloquear el movimiento del jugador
+        // se bloquean los controles del jugador
         foreach (MonoBehaviour script in scriptsMovimiento)
         {
             if (script != null)
                 script.enabled = false;
         }
 
-        // Ejecutar sacudida de camara
+        // se inicia la sacudida de la cámara
         if (cameraShake != null)
         {
             StartCoroutine(
@@ -46,16 +47,28 @@ public class PlayerDeathSeequence : MonoBehaviour
             );
         }
 
-        // Ejecutar el glitch y esperar a que termine
-        if (glitchController != null)
+        // se espera un momento para que se aprecie la sacudida
+        float retraso = Mathf.Clamp(retrasoGlitch, 0f, duracionEfectos);
+
+        if (retraso > 0f)
+            yield return new WaitForSecondsRealtime(retraso);
+
+        // se calcula el tiempo restante de la secuencia
+        float duracionGlitch = duracionEfectos - retraso;
+
+        // se ejecuta el glitch mientras continúa la sacudida
+        if (glitchController != null && duracionGlitch > 0f)
         {
             yield return StartCoroutine(
-                glitchController.PlayGlitch(duracionEfectos)
+                glitchController.PlayGlitch(duracionGlitch)
             );
         }
+        else if (duracionGlitch > 0f)
+        {
+            yield return new WaitForSecondsRealtime(duracionGlitch);
+        }
 
-        // Cargar la escena de Game Over
-        // Finalizar la derrota cuando terminan los efectos
+        // se finaliza la derrota
         GameManager.Instance.CompleteLose();
     }
 }
