@@ -1,12 +1,15 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
-// IMPORTANTE: este script tiene que estar en la cámara que RENDERIZA la escena
-// (si usas Render Texture pixelada, la cámara que tiene el Target Texture).
-[RequireComponent(typeof(Camera))]
+// IMPORTANTE: este script tiene que estar en la cámara que RENDERIZA la escena.
+// (si se usa Render Texture pixelada, la cámara que tiene el Target Texture)
+//[RequireComponent(typeof(Camera))]
 public class RetroGlitchController : MonoBehaviour
 {
+    #region Variables
     [SerializeField] private Material glitchMaterial;
+    [SerializeField] private RawImage glitchImage;
 
     [Header("Aspecto del glitch")]
     [SerializeField, Range(0f, 1f)] private float scanlines = 0.8f;
@@ -22,41 +25,63 @@ public class RetroGlitchController : MonoBehaviour
     private static readonly int FadeId = Shader.PropertyToID("_Fade");
 
     private Material _mat;   // instancia propia: no modifica el asset del proyecto
-    private bool _active;
+    //private bool _active;
 
+    private Material _originalMaterial;
+    private static readonly int PixelResId = Shader.PropertyToID("_PixelRes");
+    #endregion
+
+    #region Unity
     private void Awake()
     {
-        if (glitchMaterial == null)
+        if (glitchMaterial == null || glitchImage == null)
         {
-            Debug.LogError("[RetroGlitch] No se ha asignado MAT_RetroGlitch.", this);
+            Debug.LogError("[RetroGlitchController] Faltan referencias en el Inspector.", this);
             return;
         }
 
+        _originalMaterial = glitchImage.material;
         _mat = new Material(glitchMaterial);
+
         ResetGlitch();
     }
 
     private void OnDestroy()
     {
         if (_mat != null)
+        {
+            ResetGlitch();
             Destroy(_mat);
+        }
     }
 
-    private void OnRenderImage(RenderTexture source, RenderTexture destination)
+    /*private void OnRenderImage(RenderTexture source, RenderTexture destination)
     {
         if (_mat != null && _active)
             Graphics.Blit(source, destination, _mat);
         else
             Graphics.Blit(source, destination);
-    }
+    }*/
+    #endregion
 
+    #region Glitch
     // keepOnAtEnd = true: al acabar deja la pantalla en estática (ideal antes de cargar Game Over)
     public IEnumerator PlayGlitch(float duration, bool keepOnAtEnd = true)
     {
-        if (_mat == null)
+        if (_mat == null || glitchImage == null)
             yield break;
 
-        _active = true;
+        // se ajusta la resolución del shader a la textura
+        if (glitchImage.texture != null)
+        {
+            _mat.SetVector(PixelResId, new Vector4(
+                glitchImage.texture.width,
+                glitchImage.texture.height,
+                0f, 0f));
+        }
+
+        // se aplica el material del glitch
+        glitchImage.material = _mat;
 
         _mat.SetFloat(ScanlinesId, scanlines);
         _mat.SetFloat(RgbSplitId, rgbSplit);
@@ -100,12 +125,14 @@ public class RetroGlitchController : MonoBehaviour
 
     public void ResetGlitch()
     {
-        _active = false;
-
         if (_mat == null)
             return;
 
         _mat.SetFloat(IntensityId, 0f);
         _mat.SetFloat(FadeId, 0f);
+
+        if (glitchImage != null)
+            glitchImage.material = _originalMaterial;
     }
+    #endregion
 }

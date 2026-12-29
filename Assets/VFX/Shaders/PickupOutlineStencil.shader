@@ -1,21 +1,26 @@
-// Se usa la técnica Inverted Hull, con stencil. Es decir, el shader dibuja una copia del objeto
-// ligeramente ensanchada/más grande, y se descartan los píxeles de la silueta original, dejando
-// visible un borde alrededor, un contorno.
+// Se dibujan varias copias de la silueta original del objeto, desplazadas en espacio de pantalla.
+// En vez de ensanchar la geometría según sus normales, se desplaza cada copia hacia uno de los 8
+// vecinos del píxel original. Con stencil se descartan los píxeles de la silueta original,
+// dejando visible un borde alrededor, un contorno de grosor constante en píxeles.
 Shader "Custom/PickupOutlineStencil"
 {
     // del material
     Properties
     {
-        _OutlineColor ("Outline Color", Color) = (0.8, 0.8, 0.8, 1)           // color
-        _OutlineWidth ("Outline Width (world units)", Range(0, 0.02)) = 0.006 // grosor
-        _MinOutlinePixels ("Min Outline Pixels", Range(0, 6)) = 3
+        _OutlineColor ("Outline Color", Color) = (0.8, 0.8, 0.8, 1) // color
+        _OutlinePixels ("Outline Pixels", Range(0, 1)) = 1         // grosor en píxeles de la Render Texture
+
+        // propiedades configuradas desde PickupOutline para cada renderizador
+        [HideInInspector] _UseMeshOffsets ("Use Mesh Offsets", Float) = 0
+        [HideInInspector] _OutlineOffset ("Outline Offset", Vector) = (0, 0, 0, 0)
     }
 
     SubShader
     {
-        Tags { 
-            "RenderType" = "Opaque"  // shader opaco
-            "RenderPipeline" = "UniversalPipeline" 
+        Tags
+        {
+            "RenderType" = "Opaque" // shader opaco
+            "RenderPipeline" = "UniversalPipeline"
             "Queue" = "Geometry+500" // 2500, para que se pinte después de la máscara stencil
         }
 
@@ -24,17 +29,18 @@ Shader "Custom/PickupOutlineStencil"
             Name "PickupOutline"
             Tags { "LightMode" = "SRPDefaultUnlit" }
 
-            Cull Off        // dibuja ambas caras de la malla ensanchada
+            Cull Off        // dibuja ambas caras de la copia de la malla
             ZTest LEqual    // el contorno sigue respetando los obstáculos del escenario
             ZWrite Off      // no modifica el búfer de profundidad
 
             // se dibuja fuera de la silueta original marcada por la máscara
+            // en el área interior, el stencil tiene el valor 1 y estos píxeles se descartan
             Stencil
             {
                 Ref 1
-                ReadMask 1
-                Comp NotEqual
-                Pass Keep
+                ReadMask 1    // sólo se comprueba el bit utilizado por nuestra máscara
+                Comp NotEqual // donde la máscara no ha marcado la silueta
+                Pass Keep    // no se modifica el valor del stencil
             }
 
             HLSLPROGRAM
@@ -43,18 +49,19 @@ Shader "Custom/PickupOutlineStencil"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-            // valores que se reciben desde el código del material (color y grosor)
+            // valores que se reciben del material y los que configura el script PickupOutline
             CBUFFER_START(UnityPerMaterial)
                 float4 _OutlineColor;
-                float _OutlineWidth;
-                float _MinOutlinePixels;
+                float4 _OutlineOffset;
+                float _OutlinePixels;
+                float _UseMeshOffsets;
             CBUFFER_END
 
             // espacio del objeto
             struct Attributes
             {
-                float4 positionOS : POSITION;   // posición del vértice en coordenadas locales
-                float3 normalOS : NORMAL;       // normal del vértice en coordenadas locales
+                float4 positionOS : POSITION; // posición del vértice en coordenadas locales
+                float2 offset : TEXCOORD0;     // UV reutilizado para guardar la dirección de la copia
             };
 
             // espacio clip
@@ -63,46 +70,34 @@ Shader "Custom/PickupOutlineStencil"
                 float4 positionHCS : SV_POSITION;
             };
 
-            // se ensancha la copia del objeto
+            // se desplaza la copia de la silueta en espacio de pantalla
             Varyings Vert(Attributes input)
             {
                 Varyings output;
+                // posición original del vértice en el espacio clip
+                float4 positionHCS = TransformObjectToHClip(input.positionOS.xyz);
 
-                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
-                float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
-                
-                // posición original del vértice
-                float4 originalHCS = TransformWorldToHClip(positionWS);
-                // posición del vértice después de ensanchar la malla
-                float4 expandedHCS = TransformWorldToHClip(positionWS + normalWS * _OutlineWidth);
+                // si se utiliza la malla auxiliar, la dirección se obtiene de sus UV
+                // en el otro caso se toma la dirección que se ha asignado al renderizador
+                // no se usan las normales del vértice para desplazar la silueta
+                float2 direction = _UseMeshOffsets > 0.5
+                    ? input.offset : _OutlineOffset.xy;
 
-                if (originalHCS.w > 0.0001 && expandedHCS.w > 0.0001)
-                {
-                    // resolución de renderizado
-                    float2 screenSize = GetScaledScreenParams().xy;
+                // se obtiene la resolución real del renderizado (la de la Render Texture),
+                // no la resolución de la ventana del juego, para que el grosor sea constante
+                float2 screenSize = max(GetScaledScreenParams().xy, float2(1.0, 1.0));
+                // se convierte el desplazamiento de píxeles a coordenadas normalizadas de pantalla
+                // se multiplica por 2 porque sus coordenadas recorren el intervalo de -1 a 1
+                float2 offsetNDC = 2.0 * direction * _OutlinePixels / screenSize;
 
-                    // posiciones normalizadas en pantalla
-                    float2 originalNDC = originalHCS.xy / originalHCS.w;
-                    float2 expandedNDC = expandedHCS.xy / expandedHCS.w;
+                // se multiplica por w para pasar de coordenadas normalizadas a espacio clip
+                // cuando se haga la división por w, el desplazamiento en pantalla será el mismo
+                // independientemente de lo lejos o cerca que esté el objeto de la cámara
+                positionHCS.xy += offsetNDC * positionHCS.w;
 
-                    // se expresa el desplazamiento en píxeles
-                    float2 offsetPixels =
-                        (expandedNDC - originalNDC) * screenSize * 0.5;
-
-                    float pixelDistance = length(offsetPixels);
-
-                    // se aumenta el desplazamiento si es demasiado pequeño
-                    if (pixelDistance > 0.0001 &&
-                        pixelDistance < _MinOutlinePixels)
-                    {
-                        offsetPixels *= _MinOutlinePixels / pixelDistance;
-
-                        expandedHCS.xy = (originalNDC +
-                            offsetPixels * 2.0 / screenSize) * expandedHCS.w;
-                    }
-                }
-
-                output.positionHCS = expandedHCS;
+                // sólo se modifican las coordenadas x e y; se conserva la profundidad original
+                // para que el contorno siga respetando los obstáculos
+                output.positionHCS = positionHCS;
                 return output;
             }
 

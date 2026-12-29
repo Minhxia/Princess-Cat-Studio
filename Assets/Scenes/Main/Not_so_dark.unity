@@ -2823,7 +2823,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 664252877}
   - {fileID: 203515979}
@@ -3746,7 +3745,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 104085944}
 --- !u!65 &104085950
@@ -4834,7 +4832,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 141302785}
 --- !u!64 &141302791
@@ -5718,7 +5715,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
   _maskMaterial: {fileID: 0}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 174120255}
 --- !u!1001 &176064873
@@ -6073,7 +6069,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 178580080}
 --- !u!114 &178580082
@@ -6353,7 +6348,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 2072231336}
   - {fileID: 2072231334}
@@ -7460,7 +7454,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 211966182}
 --- !u!64 &211966185
@@ -9199,7 +9192,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
   _maskMaterial: {fileID: 0}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 264771506}
 --- !u!64 &264771511
@@ -12807,7 +12799,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1372337609}
   - {fileID: 1372337607}
@@ -14471,7 +14462,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1762196642}
   - {fileID: 1355646270}
@@ -14951,7 +14941,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 1
   _targetRenderers: []
 --- !u!54 &364622316
 Rigidbody:
@@ -16971,6 +16960,51 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 6.90834, y: 10.908192, z: 0.9022976}
   m_Center: {x: 0.053972214, y: 7.467659, z: 0.0047765933}
+--- !u!1 &426703656
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 426703657}
+  - component: {fileID: 426703658}
+  m_Layer: 9
+  m_Name: CameraShakePivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &426703657
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 426703656}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1045881326}
+  m_Father: {fileID: 689109957}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &426703658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 426703656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3c2aef722d25694d885d4d8956362fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
 --- !u!1001 &427787476
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17262,7 +17296,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 437308747}
 --- !u!114 &437308749
@@ -19175,7 +19208,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 482168578}
 --- !u!114 &482168581
@@ -21803,6 +21835,109 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8546673149820379567, guid: 14a5acb165d1d264a99d257d18985b7f, type: 3}
+--- !u!1 &496588451
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 496588452}
+  - component: {fileID: 496588455}
+  - component: {fileID: 496588454}
+  - component: {fileID: 496588453}
+  m_Layer: 0
+  m_Name: PixelatedCanvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &496588452
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496588451}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 645301252}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &496588453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496588451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &496588454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496588451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &496588455
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496588451}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: -10
+  m_TargetDisplay: 0
 --- !u!4 &497924607 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1718341777206429618, guid: 2dd38cd8b27f78748bab1ec294f19823, type: 3}
@@ -22347,7 +22482,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1530780062}
   - {fileID: 283692769}
@@ -23063,7 +23197,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 547861851}
 --- !u!64 &547861856
@@ -23790,7 +23923,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
   _maskMaterial: {fileID: 0}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 559468773}
 --- !u!1 &562051435
@@ -26174,6 +26306,97 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -8.111, y: 231.366, z: 9.539}
+--- !u!1 &645301251
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 645301252}
+  - component: {fileID: 645301254}
+  - component: {fileID: 645301253}
+  - component: {fileID: 645301255}
+  m_Layer: 5
+  m_Name: PixelRender
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &645301252
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645301251}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 496588452}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &645301253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645301251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 8400000, guid: 33b1b625f09fcad49bd0fdea073c3209, type: 2}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!222 &645301254
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645301251}
+  m_CullTransparentMesh: 1
+--- !u!114 &645301255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645301251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951865de239dac04ab8522c529734dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RetroGlitchController
+  glitchMaterial: {fileID: 2100000, guid: 86c1fa3a795573b478973f1e351368c1, type: 2}
+  glitchImage: {fileID: 645301253}
+  scanlines: 0.8
+  rgbSplit: 0.025
+  noise: 0.7
+  blockShift: 0.12
 --- !u!1 &645397119
 GameObject:
   m_ObjectHideFlags: 0
@@ -26640,7 +26863,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 1
   _targetRenderers: []
 --- !u!114 &654740157
 MonoBehaviour:
@@ -28217,7 +28439,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
   _maskMaterial: {fileID: 0}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 688449761}
 --- !u!65 &688449765
@@ -28373,6 +28594,7 @@ GameObject:
   - component: {fileID: 689109950}
   - component: {fileID: 689109961}
   - component: {fileID: 689109960}
+  - component: {fileID: 689109962}
   - component: {fileID: 689109958}
   - component: {fileID: 689109959}
   m_Layer: 9
@@ -28550,7 +28772,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1444470183}
-  - {fileID: 1045881326}
+  - {fileID: 426703657}
   - {fileID: 1019199625}
   - {fileID: 1257138323}
   - {fileID: 1311629127}
@@ -28739,6 +28961,26 @@ MonoBehaviour:
   _handRadius: 0.25
   _extraRadius: 0.05
   _returnSpeed: 2
+--- !u!114 &689109962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689109949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a21668034d87824eb5629359e0445b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathSeequence
+  cameraShake: {fileID: 426703658}
+  glitchController: {fileID: 645301255}
+  duracionEfectos: 2
+  intensidadSacudida: 0.12
+  scriptsMovimiento:
+  - {fileID: 689109954}
+  - {fileID: 689109953}
+  - {fileID: 689109951}
 --- !u!1001 &694705711
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38131,7 +38373,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 893745964}
 --- !u!64 &894204728
@@ -41379,7 +41620,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1006626128}
 --- !u!65 &1006626132
@@ -43181,13 +43421,13 @@ Transform:
   m_GameObject: {fileID: 1045881325}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.446, z: 0.4499998}
+  m_LocalPosition: {x: 0, y: 3.67, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 138604646}
   - {fileID: 610286674}
-  m_Father: {fileID: 689109957}
+  m_Father: {fileID: 426703657}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1045881327
 MonoBehaviour:
@@ -43282,7 +43522,7 @@ Camera:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
+  m_TargetTexture: {fileID: 8400000, guid: 33b1b625f09fcad49bd0fdea073c3209, type: 2}
   m_TargetDisplay: 0
   m_TargetEye: 3
   m_HDR: 1
@@ -48109,7 +48349,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1113788252}
 --- !u!64 &1113788257
@@ -48225,7 +48464,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1116809219}
 --- !u!64 &1116809224
@@ -48563,7 +48801,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1130639485}
 --- !u!65 &1130639488
@@ -54662,7 +54899,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 1
   _targetRenderers: []
 --- !u!114 &1352073517
 MonoBehaviour:
@@ -55398,7 +55634,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1382757443}
 --- !u!1001 &1368927545
@@ -55851,6 +56086,134 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.43958396, y: 13.818153, z: 0.2374396}
   m_Center: {x: 0, y: -0.00000047683716, z: 0.0000038146973}
+--- !u!1 &1373380443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1373380444}
+  - component: {fileID: 1373380446}
+  - component: {fileID: 1373380445}
+  m_Layer: 0
+  m_Name: ScreenOutputCamera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1373380444
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373380443}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1373380445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373380443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 0
+  m_RequiresDepthTextureOption: 0
+  m_RequiresOpaqueTextureOption: 0
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
+--- !u!20 &1373380446
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373380443}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 0
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 0
+  m_AllowMSAA: 0
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 0
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
 --- !u!1001 &1374255007
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -56632,7 +56995,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1424249420}
 --- !u!114 &1424249423
@@ -57803,7 +58165,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1471653793}
 --- !u!65 &1471653797
@@ -60867,7 +61228,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1536619525}
 --- !u!65 &1536619531
@@ -63131,7 +63491,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1617239691}
 --- !u!54 &1617239694
@@ -70446,7 +70805,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1825838189}
 --- !u!114 &1825838194
@@ -71793,7 +72151,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1860989716}
 --- !u!65 &1860989720
@@ -72263,7 +72620,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: 889cb0b7b4fbf314ead35099873dd081, type: 2}
   _maskMaterial: {fileID: 0}
-  _smoothNormals: 1
   _targetRenderers:
   - {fileID: 1872419238}
 --- !u!1 &1873154940
@@ -74780,7 +75136,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 1954742811}
 --- !u!54 &1954742814
@@ -77687,7 +78042,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 2024583736}
   - {fileID: 37958440}
@@ -77823,7 +78177,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 2048267059}
 --- !u!114 &2048267065
@@ -78500,7 +78853,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 2052322572}
 --- !u!114 &2052322579
@@ -79901,7 +80253,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupOutline
   _outlineMaterial: {fileID: 2100000, guid: ad662eb6143da7e4b9fef0b968e755ea, type: 2}
   _maskMaterial: {fileID: 2100000, guid: c742613309be9c74e82b208538d03c61, type: 2}
-  _smoothNormals: 0
   _targetRenderers:
   - {fileID: 2079067621}
 --- !u!1 &2079303234
@@ -81438,6 +81789,8 @@ SceneRoots:
   - {fileID: 1621931544}
   - {fileID: 2125877049}
   - {fileID: 982512725}
+  - {fileID: 1373380444}
+  - {fileID: 496588452}
   - {fileID: 659647107}
   - {fileID: 1995855049}
   - {fileID: 695906737}

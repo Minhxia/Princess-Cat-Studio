@@ -15,8 +15,8 @@ public class PlayerDeathSeequence : MonoBehaviour
     [Header("Movimiento")]
     [SerializeField] private MonoBehaviour[] scriptsMovimiento;
 
-    [Header("Escena Game Over")]
-    [SerializeField] private string escenaGameOver = "GameOver";
+    //[Header("Escena Game Over")]
+    //[SerializeField] private string escenaGameOver = "GameOver";
 
     private bool estaMuerto = false;
 
