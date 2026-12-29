@@ -36,9 +36,9 @@ public class ChildCompanion : MonoBehaviour
     private bool _previousUpdateRotation;
     #endregion
 
-    #region Getters&Properties
+    #region Getters
     // indica si el jugador ya lleva de la mano al niño (para no cogerlo otra vez)
-    private bool IsAccompanying => _playerHands != null && _playerHands.IsAccompanying(this);
+    public bool IsAccompanying => _playerHands != null && _playerHands.IsAccompanying(this);
 
     private bool AgentReady => _agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh;
     private float DistanceToPlayer => Vector3.Distance(transform.position, _playerHands.transform.position);

@@ -27,6 +27,8 @@ public class LadderPuzzle : MonoBehaviour
     [SerializeField, Min(0f)] private float _lookHoldDuration = 1f;
     [SerializeField] private string _introMessage = "LAYLA: Dad! I'm up here!";
     [SerializeField] private UnityEvent _onLaylaIntroduced = new UnityEvent();
+    [SerializeField] private UnityEvent _onLaylaAscended = new UnityEvent();
+    [SerializeField, Min(0.1f)] private float _hideDistance = 2f;
 
     [Header("Feedback")]
     [SerializeField] private GameObject _glow;
@@ -35,7 +37,7 @@ public class LadderPuzzle : MonoBehaviour
 
     [Header("Clue")]
     [SerializeField] private CluePanelUI _cluePanel;
-    [SerializeField] private string _ladderClue = "I need a ladder to help Layla down.";
+    [SerializeField] private string _ladderClue = "I need a ladder to get Layla down.";
     [SerializeField, Min(0.5f)] private float _clueDuration = 2.5f;
 
     private InteractableItem _placementInteractable;    // punto de colocación de la escalera
@@ -46,6 +48,9 @@ public class LadderPuzzle : MonoBehaviour
     private bool _isPlaced;         // indica si se ha colocado la escalera
     private bool _hasIntroduced;    // indica si Layla ya ha hablado con su padre
     private bool _hasDescended;     // indica si Layla ya ha bajado
+
+    private Vector3 _laylaHiddenPosition;
+    private Quaternion _laylaHiddenRotation;
     #endregion
 
     #region Unity
@@ -81,9 +86,21 @@ public class LadderPuzzle : MonoBehaviour
         _laylaInteractable.SetInteractionEnabled(false);
         _laylaAgent.enabled = false;
 
+        // se guarda la posición y rotación de Layla sobre la estatua
+        _laylaHiddenPosition = _layla.transform.position;
+        _laylaHiddenRotation = _layla.transform.rotation;
+
         // se activa el destello/brillo que da la pista sobre dónde colocar la escalera
         if (_glow != null)
             _glow.SetActive(true);
+    }
+
+    private void Update()
+    {
+        // si la escalera está colocada y Layla está en el suelo,
+        // se comprueba si puede volver a esconderse
+        if (_isPlaced && _hasDescended)
+            _ladderInteractable.SetInteractionEnabled(CanHideLayla());
     }
     #endregion
 
@@ -155,20 +172,27 @@ public class LadderPuzzle : MonoBehaviour
     // Interacción del jugador con la escalera una vez colocada
     public void OnLadderInteract()
     {
-        if (!isActiveAndEnabled || !_isPlaced || _hasDescended || !_ladderInteractable.CanInteract)
+        if (!isActiveAndEnabled || !_isPlaced || !_ladderInteractable.CanInteract)
             return;
+
+        // si Layla está en el suelo, se intenta volver a esconder
+        if (_hasDescended)
+        {
+            if (CanHideLayla())
+                HideLayla();
+
+            return;
+        }
 
         // se comprueba si Layla tiene un punto válido para bajar
         if (!TryMoveLaylaToGround())
             return;
 
         _hasDescended = true;
+        _hasIntroduced = true;
 
-        // se desactiva la interacción con la escalera cuando Layla ya ha bajado
-        _ladderInteractable.SetInteractionEnabled(false);
-        // y su contorno
-        if (_ladderInteractable.InteractionOutline != null)
-            _ladderInteractable.InteractionOutline.SetHighlighted(false);
+        // se actualiza la interacción con la escalera
+        _ladderInteractable.SetInteractionPrompt("[F] Help Layla back up");
 
         // el jugador ya le puede dar la mano a Layla
         _laylaInteractable.SetInteractionEnabled(true);
@@ -217,7 +241,7 @@ public class LadderPuzzle : MonoBehaviour
         _laylaAgent.isStopped = true;
         return true;
     }
-    
+
     // Inicia la presentación de Layla la primera vez que el jugador entra en la sala donde se encuentra
     public void TryIntroduceLayla(FirstPersonCameraController cameraController)
     {
@@ -228,7 +252,7 @@ public class LadderPuzzle : MonoBehaviour
         // se intenta orientar la cámara hacia Layla
         if (!cameraController.TryFocusOn(_laylaLookTarget, _lookTurnDuration, _lookHoldDuration))
             return;
-        
+
         _hasIntroduced = true;
 
         // se muestra el diálogo
@@ -238,6 +262,49 @@ public class LadderPuzzle : MonoBehaviour
         }
         // y se reproduce la voz de Layla
         _onLaylaIntroduced?.Invoke();
+    }
+
+    // Comprueba si Layla puede volver a esconderse
+    private bool CanHideLayla()
+    {
+        if (_layla == null || !_layla.gameObject.activeInHierarchy)
+            return false;
+
+        // si el jugador lleva a Layla de la mano, puede ayudarla a subir
+        if (_hands.IsAccompanying(_layla))
+            return true;
+
+        // en caso contrario, Layla debe estar cerca de la escalera
+        float distance = Vector3.Distance(
+            _layla.transform.position,
+            _laylaGroundPoint.position
+        );
+
+        return distance <= _hideDistance;
+    }
+
+    // Devuelve a Layla a su escondite sobre la estatua
+    private void HideLayla()
+    {
+        // se libera la mano del jugador si lleva a Layla de la mano
+        _layla.ReleaseHand();
+
+        _laylaInteractable.SetInteractionEnabled(false);
+        _laylaAgent.enabled = false;
+
+        // Layla vuelve a su posición sobre la estatua
+        _layla.transform.SetPositionAndRotation(
+            _laylaHiddenPosition,
+            _laylaHiddenRotation
+        );
+
+        _hasDescended = false;
+
+        // se restablece la interacción con la escalera
+        _ladderInteractable.SetInteractionPrompt("[F] Help Layla down");
+        _ladderInteractable.SetInteractionEnabled(true);
+
+        _onLaylaAscended?.Invoke();
     }
     #endregion
 }
