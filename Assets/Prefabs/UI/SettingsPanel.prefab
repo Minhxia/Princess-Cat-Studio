@@ -1549,10 +1549,10 @@ RectTransform:
   - {fileID: 6094057105019144951}
   m_Father: {fileID: 2140141026683873023}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 691, y: 0}
-  m_SizeDelta: {x: 1262, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 691, y: -351}
+  m_SizeDelta: {x: 1262, y: 582}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3406165759920939228
 CanvasRenderer:
@@ -2005,7 +2005,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "WASD\t\tMovement\nMouse\t\tLook\nHold Shift\tRun\nC\tCrouch\nF\tTake item\nQ\tDrop left item\nE\tDrop right item\nLeft Click\tUse left item\nRight Click\tUse right item"
+  m_text: "WASD\t\tMovement\nMouse\t\tLook\nHold Shift\tRun\nC\tCrouch\nF\tTake item\nQ\tDrop left item\nE\tDrop right item\nLeft Click\tUse left item\nRight Click\tUse right item\nTAB\t\tPause"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d54114195b53fa843ade9b4d0a5579e2, type: 2}
   m_sharedMaterial: {fileID: 5739004438695616368, guid: d54114195b53fa843ade9b4d0a5579e2, type: 2}
