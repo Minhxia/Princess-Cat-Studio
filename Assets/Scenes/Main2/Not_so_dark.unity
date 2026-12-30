@@ -2748,16 +2748,13 @@ GameObject:
   - component: {fileID: 78286186}
   - component: {fileID: 78286181}
   - component: {fileID: 78286187}
-  - component: {fileID: 78286190}
-  - component: {fileID: 78286189}
-  - component: {fileID: 78286188}
   m_Layer: 0
   m_Name: aux_escultura
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!195 &78286181
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -2941,72 +2938,6 @@ MonoBehaviour:
   _lightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   _chaseColor: {r: 1, g: 0, b: 0, a: 1}
   _killColor: {r: 0, g: 0, b: 0, a: 1}
---- !u!114 &78286188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78286179}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3bf20634006992a439f616e539a961af, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterMovement3D
-  _walkSpeed: 3
-  _runSpeed: 6
-  _crouchSpeed: 1.5
-  _gravity: -9.81
-  _crouchHeight: 1
---- !u!114 &78286189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78286179}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c454e5444fcc6644eb33d44b4e1ee56a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHands
-  _leftHandGrip: {fileID: 0}
-  _rightHandGrip: {fileID: 0}
-  _twoHandGrip: {fileID: 0}
-  _startingItem: {fileID: 0}
-  _firstPersonCamera: {fileID: 0}
-  _dropObstacleMask:
-    serializedVersion: 2
-    m_Bits: 0
-  _dropPlayerMask:
-    serializedVersion: 2
-    m_Bits: 0
-  _armsAnimator: {fileID: 0}
---- !u!143 &78286190
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78286179}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &80664640
 GameObject:
   m_ObjectHideFlags: 0
