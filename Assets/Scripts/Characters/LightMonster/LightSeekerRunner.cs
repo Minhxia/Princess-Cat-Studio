@@ -23,7 +23,8 @@ public class LightSeekerRunner : BehaviourRunner
     [SerializeField, Min(0.05f)] private float _arrivalDistance = 0.5f;
 
     [Header("Deambulación")]
-    [SerializeField, Min(0.1f)] private float _wanderRadius = 4f;
+    //[SerializeField, Min(0.1f)] private float _wanderRadius = 4f;
+    [SerializeField] private Transform[] _wanderPoints;
 
     [Header("Detección de luz")]
     [SerializeField, Min(0.1f)] private float _lightDetectionRadius = 12f;
@@ -81,8 +82,7 @@ public class LightSeekerRunner : BehaviourRunner
             Debug.LogWarning("[LightSeeker] Asigna Obstacle Layers en el Inspector.", this);
 
         // ACCIONES
-        MonsterWanderAction wanderAction = new MonsterWanderAction(
-            _agent, _homePosition, _wanderRadius, _moveSpeed, _arrivalDistance);
+        MonsterWanderAction wanderAction = new MonsterWanderAction(_agent, _wanderPoints, _moveSpeed, _arrivalDistance);
 
         MonsterInvestigateLightAction investigateAction = new MonsterInvestigateLightAction(
             _agent, _moveSpeed, _repathSeconds, _lightArrivalDistance);
@@ -419,10 +419,17 @@ public class LightSeekerRunner : BehaviourRunner
         Gizmos.DrawWireSphere(Application.isPlaying ? _homePosition : transform.position,
                               _playerDetectionRadius);
 
-        // Radio de deambulación
-        Gizmos.color = new Color(0.5f, 0.5f, 1f, 0.3f);
-        Gizmos.DrawWireSphere(Application.isPlaying ? _homePosition : transform.position,
-                              _wanderRadius);
+        // puntos por los que deambula
+        Gizmos.color = Color.cyan;
+
+        if (_wanderPoints != null)
+        {
+            foreach (Transform point in _wanderPoints)
+            {
+                if (point != null)
+                    Gizmos.DrawWireSphere(point.position, 0.3f);
+            }
+        }
     }
     #endregion
 }
