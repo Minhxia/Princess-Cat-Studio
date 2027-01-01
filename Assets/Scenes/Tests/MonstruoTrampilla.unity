@@ -10194,6 +10194,7 @@ MonoBehaviour:
   _walkSpeed: 3
   _runSpeed: 6
   _crouchSpeed: 1.5
+  _OwalkSpeed: 0
   _gravity: -9.81
   _crouchHeight: 1.875
 --- !u!143 &689109956
@@ -22497,6 +22498,67 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1697460502}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1699952551
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5829821143757750351, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8632868557123526991, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_Name
+      value: Trampa
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633810267268866366, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 38.61265
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633810267268866366, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.50999945
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633810267268866366, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 13.904213
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633810267268866366, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633810267268866366, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633810267268866366, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633810267268866366, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633810267268866366, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633810267268866366, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633810267268866366, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 995161a88ef83254f833693e31e7ebbf, type: 3}
 --- !u!1 &1713578641
 GameObject:
   m_ObjectHideFlags: 0
@@ -26996,3 +27058,4 @@ SceneRoots:
   - {fileID: 857690222}
   - {fileID: 258448919}
   - {fileID: 1777358628}
+  - {fileID: 1699952551}

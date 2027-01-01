@@ -13,6 +13,7 @@ public class CharacterMovement3D : MonoBehaviour
     [SerializeField] private float _walkSpeed = 3f;
     [SerializeField] private float _runSpeed = 6f;
     [SerializeField] private float _crouchSpeed = 1.5f;
+    [SerializeField] private float _OwalkSpeed;
 
     [Header("Force")]
     //[SerializeField] private float _jumpHeight = 1.5f;
@@ -42,6 +43,7 @@ public class CharacterMovement3D : MonoBehaviour
     #region Unity
     private void Awake()
     {
+        _OwalkSpeed = _walkSpeed;
         _characterController = GetComponent<CharacterController>();
         _hands = GetComponent<PlayerHands>();
 
@@ -196,6 +198,26 @@ public class CharacterMovement3D : MonoBehaviour
 
         // se aplica la gravedad a la velocidad vertical
         _verticalVelocity += _gravity * Time.deltaTime;
+    }
+    #endregion
+
+    #region Trampa
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Trampa"))
+        {
+            _walkSpeed = 0.5f;
+            Debug.Log("Ralentiza");
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Trampa"))
+        {
+            Debug.Log("Normal");
+            _walkSpeed = _OwalkSpeed;
+        }
     }
     #endregion
 
