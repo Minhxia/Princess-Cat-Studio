@@ -1,42 +1,51 @@
 using UnityEngine;
+using System.Collections.Generic;
 
-// Componente auxiliar que marca un objeto como fuente de luz válida para el LightSeeker.
-// Se coloca en el mismo GameObject que el componente Light.
+// Clase que marca un objeto como fuente de luz válida para el LightSeeker.
 [RequireComponent(typeof(Light))]
 public class LightSourceMarker : MonoBehaviour
 {
-    [Header("Configuración")]
-    [Tooltip("Si está desactivado, la luz se ignora aunque tenga intensidad.")]
+    [Header("Configuration")]
     [SerializeField] private bool _isActive = true;
-
-    [Tooltip("Multiplicador extra para ajustar la intensidad efectiva de esta fuente.")]
     [SerializeField, Min(0f)] private float _intensityMultiplier = 1f;
+    [SerializeField] private Transform _approachPoint; // punto aprox. al que se dirige el monstruo
+    [SerializeField] private bool _canInterruptChase = false; // atrae al monstruo más que el jugador
 
     private Light _light;
 
-    public Light Light => _light != null ? _light : (_light = GetComponent<Light>());
+    // registro de fuentes luminosas
+    private static readonly HashSet<LightSourceMarker> _sources = new HashSet<LightSourceMarker>();
+
+    #region Getters
     public bool IsActive => _isActive && isActiveAndEnabled && Light != null && Light.enabled;
-    public float IntensityMultiplier => _intensityMultiplier;
-
-    // Intensidad efectiva: intensidad de la luz * multiplicador
-    public float EffectiveIntensity => Light != null ? Light.intensity * _intensityMultiplier : 0f;
-
-    // Alcance de la luz (para Point/Spot)
-    public float Range => Light != null ? Light.range : 0f;
-
-    // Posición desde la que emite la luz
-    public Vector3 EmissionPosition => transform.position;
-
-    // Solo Point y Spot se consideran fuentes de atracción individuales
-    public bool IsValidType => Light != null &&
-        (Light.type == LightType.Point || Light.type == LightType.Spot);
-
     public void SetActive(bool active) => _isActive = active;
 
-    private void OnDrawGizmosSelected()
+    public Light Light => _light != null ? _light : (_light = GetComponent<Light>());
+    // posición desde la que emite la luz
+    public Vector3 EmissionPosition => transform.position;
+    // solo Point y Spot se consideran fuentes de atracción individuales
+    public bool IsValidType => Light != null && (Light.type == LightType.Point || Light.type == LightType.Spot);
+
+    // intensidad efectiva = intensidad de la luz * multiplicador
+    public float EffectiveIntensity => Light != null ? Light.intensity * _intensityMultiplier : 0f;
+
+    public static IEnumerable<LightSourceMarker> Sources => _sources;
+    public Vector3 ApproachPosition => _approachPoint != null ? _approachPoint.position : EmissionPosition;
+    
+    public bool CanInterruptChase => _canInterruptChase;
+    #endregion
+
+    #region Unity
+    // de esta manera, cualquier luz que tenga el componente, está disponible para
+    // el sistema de detección
+    private void OnEnable()
     {
-        if (Light == null) return;
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, Light.range);
+        _sources.Add(this);
     }
+
+    private void OnDisable()
+    {
+        _sources.Remove(this);
+    }
+    #endregion
 }

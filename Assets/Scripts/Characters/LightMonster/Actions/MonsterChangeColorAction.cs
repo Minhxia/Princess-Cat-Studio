@@ -1,6 +1,4 @@
 using UnityEngine;
-using UnityEngine.AI;
-using BehaviourAPI.Core;
 
 // Acción que cambia el color del material del renderer del monstruo.
 // Se aplica una sola vez al entrar en el estado (Begin), no en cada Tick.
@@ -32,10 +30,5 @@ public class MonsterChangeColorAction
         _propertyBlock.SetColor(BaseColorId, _color);
         _propertyBlock.SetColor(ColorId, _color);
         _renderer.SetPropertyBlock(_propertyBlock);
-    }
-
-    public Status Tick()
-    {
-        return Status.Running;
     }
 }

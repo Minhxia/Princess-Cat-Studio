@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
     [Header("Game objective")]
     [SerializeField, Min(1)] private int _requiredChildren = 3; // número de niños que tiene que rescatar
     [SerializeField] private PlayerHands _playerHands;  // para comprobar si lleva a un niño de la mano
+    
+    [Header("Death sequence")]
+    [SerializeField] private PlayerDeathSeequence playerDeathSequence;
     [SerializeField] private GameEndController _gameEndController;  // para el fin de partida
     [SerializeField, Min(2f)] private float _victoryDelaySeconds = 3f; // para que de tiempo a ver el feedback de los niños
 
@@ -30,8 +33,6 @@ public class GameManager : MonoBehaviour
     public bool IsPlaying => CurrentPhase == GamePhase.Playing;
     public int RescuedChildrenCount => _rescuedChildren.Count;  // recuento de niños rescatados
     public int RequiredChildren => _requiredChildren;
-    [SerializeField]
-    private PlayerDeathSeequence playerDeathSequence;
     #endregion
 
     #region Unity
