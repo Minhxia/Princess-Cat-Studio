@@ -390,10 +390,18 @@ public class PlayerItemInteraction : MonoBehaviour
                 InteractableItem candidate = collider.GetComponentInParent<InteractableItem>();
                 if (candidate != null)
                 {
-                    // en caso de que no se pueda interactuar con el objeto, o ya lo lleve consigo
-                    if (!candidate.CanInteract || candidate.transform.IsChildOf(transform))
+                    // si es la tarjeta de seguridad
+                    if (candidate.TryGetComponent(out SecurityCard card))
                     {
-                        return false;
+                        if (card.IsInUse)
+                            return false;
+
+                        // si el guardia ya no la lleva, es un objeto recogible
+                        if (!card.IsCarriedByGuard)
+                        {
+                            item = card.gameObject;
+                            return true;
+                        }
                     }
 
                     interactable = candidate;

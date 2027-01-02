@@ -17,9 +17,12 @@ public class PuzzleGlintController : MonoBehaviour
 
     private ParticleSystem _particles;
     private bool _isVisible;    // indica si el destello se está reproduciendo
+
+    private bool _contextAvailable = true;
+    private float _extraDistance;
     #endregion
 
-    #region Unity Methods
+    #region Unity
     private void Awake()
     {
         _particles = GetComponent<ParticleSystem>();
@@ -46,12 +49,12 @@ public class PuzzleGlintController : MonoBehaviour
     }
     #endregion
 
-    #region Visibility Methods
+    #region Visibility
     // Comprueba si se puede reproducir el destello
     private bool CanShowGlint()
     {
         // comprobaciones
-        if (!_hintEnabled || Time.timeScale <= 0f || _playerCamera == null
+        if (!_hintEnabled || !_contextAvailable || Time.timeScale <= 0f || _playerCamera == null
                 || !_playerCamera.isActiveAndEnabled)
         {
             return false;
@@ -64,7 +67,7 @@ public class PuzzleGlintController : MonoBehaviour
         float distance = direction.magnitude;
 
         // si el jugador está muy lejos, no se ve
-        if (distance > _maxDistance)
+        if (distance > _maxDistance + _extraDistance)
         {
             return false;
         }
@@ -87,7 +90,7 @@ public class PuzzleGlintController : MonoBehaviour
         }
 
         // se lanza el rayo para detectar posibles obstáculos
-        bool blocked = Physics.Raycast( 
+        bool blocked = Physics.Raycast(
             origin,                 // sale desde la cámara
             direction.normalized,   // apunta al destello
             rayDistance,            // hasta qué distance se comprueba
@@ -95,7 +98,7 @@ public class PuzzleGlintController : MonoBehaviour
             QueryTriggerInteraction.Ignore
         );
 
-        return !blocked;        
+        return !blocked;
     }
 
     // Inicia o detiene la reproducción del destello
@@ -124,6 +127,16 @@ public class PuzzleGlintController : MonoBehaviour
         {
             SetVisible(false);
         }
+    }
+
+    // Permite modifica el alcance adicional y si el destello está disponible
+    public void SetHintContext(bool available, float extraDistance = 0f)
+    {
+        _contextAvailable = available;
+        _extraDistance = Mathf.Max(0f, extraDistance);
+
+        if (!available)
+            SetVisible(false);
     }
     #endregion
 }

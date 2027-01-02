@@ -56,7 +56,7 @@ MonoBehaviour:
   _musicLibrary:
   - id: 0
     clip: {fileID: 8300000, guid: 80896b952538f6640a9ad2737ea69db1, type: 3}
-    volume: 0.3
+    volume: 0.2
   - id: 1
     clip: {fileID: 8300000, guid: b5ea9b93b38f5f543a956f66126e6af0, type: 3}
     volume: 0.7
